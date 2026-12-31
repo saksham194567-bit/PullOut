@@ -4,7 +4,7 @@ import { defaultState, loadState, sanitizeState, saveState, uid } from "./lib/st
 import type { AppState, Exam, Session, TimerLink, Track } from "./lib/types";
 import { minutesToday } from "./lib/time";
 import { advanceChapterOnSession } from "./lib/syllabus";
-import { IconCalendar, IconHome, IconSettings, IconTimer } from "./components/Icons";
+import { IconBuilding, IconCalendar, IconHome, IconSettings, IconTimer } from "./components/Icons";
 import { LogoMark, Wordmark } from "./components/Logo";
 import { AddExamSheet } from "./components/AddExamSheet";
 import { Onboarding } from "./screens/Onboarding";
@@ -13,12 +13,13 @@ import { ExamsScreen } from "./screens/Exams";
 import { ExamDetailScreen } from "./screens/ExamDetail";
 import { TimerScreen } from "./screens/Timer";
 import { SettingsScreen } from "./screens/Settings";
+import { CollegeScreen } from "./screens/College";
 
-export type Page = "home" | "exams" | "exam" | "timer" | "settings";
+export type Page = "home" | "exams" | "college" | "exam" | "timer" | "settings";
 export type Go = (page: Page, examId?: string) => void;
 
 type View = { page: Page; examId?: string };
-const PAGES: Page[] = ["home", "exams", "timer", "settings"];
+const PAGES: Page[] = ["home", "exams", "college", "timer", "settings"];
 
 function parseHash(): View {
   const h = window.location.hash.replace(/^#\/?/, "");
@@ -266,6 +267,7 @@ export default function App() {
   const nav: { id: Page; label: string; icon: ReactNode }[] = [
     { id: "home", label: "Home", icon: <IconHome size={22} /> },
     { id: "exams", label: "Exams", icon: <IconCalendar size={22} /> },
+    { id: "college", label: "College", icon: <IconBuilding size={22} /> },
     { id: "timer", label: "Focus", icon: <IconTimer size={22} /> },
     { id: "settings", label: "Settings", icon: <IconSettings size={22} /> },
   ];
@@ -316,6 +318,7 @@ export default function App() {
               openExam={(id) => go("exam", id)}
             />
           )}
+          {view.page === "college" && <CollegeScreen addExam={addExam} toast={toast} />}
           {view.page === "exam" && (
             <ExamDetailScreen exam={detailExam} now={now} go={go} onUpdate={updateExam} />
           )}
