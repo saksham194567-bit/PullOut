@@ -14,6 +14,7 @@ An exam countdown and focus timer that also tells you what to study next.</p>
   <img alt="TypeScript 5" src="https://img.shields.io/badge/TypeScript-5-0B0B0F?style=flat-square" />
   <img alt="Vite 6" src="https://img.shields.io/badge/Vite-6-0B0B0F?style=flat-square" />
   <img alt="Local-first" src="https://img.shields.io/badge/data-local--first-0B0B0F?style=flat-square" />
+  <img alt="College workspace: Supabase" src="https://img.shields.io/badge/college%20workspace-Supabase%20(optional)-3ECF8E?style=flat-square" />
 </p>
 
 <p align="center">
@@ -24,6 +25,8 @@ An exam countdown and focus timer that also tells you what to study next.</p>
 ---
 
 PullOut is a **local-first study planner for every kind of student** — School & Boards, JEE, NEET, college semesters, and Other / UPSC. It counts down to your exams, runs a deadline-based focus timer, and turns your syllabus into a **Readiness Score** so you always know which chapter to open next.
+
+It also includes an optional **College workspace** tab: institutes → departments, join-by-code students, Dean/HOD admins, exam timetables pushed manually or from a PDF, phone notifications, skill roadmaps, and admin-visible student skill cards. It is completely separate from your personal local-first data and only turns on after you connect a Supabase project.
 
 It rebuilds the parts students loved in *Exam Countdown & Study Planner* (4.6★, 100K+ downloads) — streaks, countdowns, focus sessions — and fixes what they didn't: timers that stop, setup screens that trap you, purchases that never activate, and data that vanishes.
 
@@ -64,12 +67,18 @@ PullOut/
 ├─ pullout-app/            # The app — React 18 + TypeScript + Vite (v0.2.0)
 │  ├─ src/
 │  │  ├─ App.tsx           # App shell, hash router, state wiring
-│  │  ├─ screens/          # Onboarding, Home, Exams, ExamDetail, Timer, Settings
+│  │  ├─ screens/          # Onboarding, Home, Exams, ExamDetail, Timer, Settings, College
 │  │  ├─ components/       # Ring, Heatmap, ExamExpenses, AddExamSheet, Icons, Logo
-│  │  ├─ lib/              # types, store, syllabus, time, tracks, presets
+│  │  │  └─ college/       # Auth, admin console, student workspace, student cards
+│  │  ├─ lib/              # types, store, syllabus, time, tracks, presets, cloud, push
 │  │  └─ styles.css        # Obsidian + emerald design system
-│  ├─ public/              # icon.svg, manifest.webmanifest
+│  ├─ public/              # icon.svg, manifest.webmanifest, sw.js (push only)
+│  ├─ .env.example         # Supabase URL, anon key, VAPID public key
 │  └─ index.html · vite.config.ts · tsconfig.json · package.json
+├─ supabase/               # Optional College workspace backend
+│  ├─ migrations/          # Schema, RLS, RPCs, storage bucket, realtime
+│  ├─ functions/           # parse-timetable (PDF/OCR) + notify-publish (push)
+│  └─ config.toml
 ├─ web/                    # Showcase / marketing site — static HTML, CSS, JS + Vite dev server
 │  ├─ index.html
 │  ├─ styles.css
@@ -103,6 +112,81 @@ npm run preview    # serve the production build
 
 Type-check with `npx tsc --noEmit`.
 
+### College workspaces (optional, requires Supabase)
+
+The **College** tab is disconnected from personal exam data. Without the env vars below it shows a setup checklist and the rest of PullOut still works offline. With Supabase configured it adds:
+
+- **Institute → Department workspaces.** The Dean (`institute_admin`) creates the institute; a whitelisted HOD (`department_admin`) creates a department such as CSE and gets a 6-character join code.
+- **Students join with email magic link or Google, plus a join code**, and wait for HOD approval. Only approved students see the department workspace. Email sign-in works immediately with Supabase's email provider; configure custom SMTP for full-class volume and cross-device code sign-in.
+- **Exam timetables.** HODs add rows manually or upload the official PDF. Text PDFs are parsed automatically (`unpdf`); scanned PDFs use OCR.space when `OCR_API_KEY` is set, otherwise the admin is asked to type the rows. Everything is saved as a draft and only becomes visible after **Publish & notify students**.
+- **Phone + in-app notifications.** Publishing writes notifications for every approved student and sends Web Push to subscribed devices (service worker + VAPID). Students enable alerts from the workspace header and add PullOut to their Home Screen on iOS.
+- **Skill roadmaps.** Admins publish roadmaps (`Title | Resource URL | Description` per line); students cycle items through To start → Learning → Done, and admins see completion on each student card.
+- **Announcements** for notices that are not timetables.
+- **Student cards.** Each student fills SGPA by semester, CGPA, skills (1–5), projects and certifications. Only that student and approved admins of their department (and the Dean of the parent institute) can read them. Students can tap **+ Add exam** on a published paper to copy it into their personal local PullOut exams.
+
+#### One-time backend setup
+
+1. **Create a free Supabase project** at [supabase.com](https://supabase.com). Copy the Project URL and the `anon` public key from **Project Settings → API**.
+
+2. **Install and log in to the Supabase CLI**, link the project, and push the schema:
+
+   ```powershell
+   supabase login
+   supabase link --project-ref <your-project-ref>
+   supabase db push
+   ```
+
+   The migration seeds the admin whitelist with the Dean (`saksham194567@gmail.com`) and HOD (`saksham.singhsk.cs26@ggits.net`). To change them later, edit `public.admin_whitelist` in the SQL editor (or update the seed in the migration).
+
+3. **Enable Google sign-in.** In Google Cloud Console create an OAuth **Web** client with:
+   - Authorized JavaScript origin: `http://localhost:5173` (plus your production origin)
+   - Authorized redirect URI: `https://<your-project-ref>.supabase.co/auth/v1/callback`
+
+   Then in Supabase **Authentication → Providers → Google**, paste the Client ID and Secret. Under **Authentication → URL Configuration**, set the Site URL to your app URL and add redirect URLs for `http://localhost:5173/**` and your production app URL (including `/**`), e.g. `https://<you>.github.io/PullOut/app/**`.
+
+4. **Generate Web Push keys** (VAPID):
+
+   ```powershell
+   npx web-push generate-vapid-keys
+   ```
+
+   Copy the **public** key into `pullout-app/.env` as `VITE_VAPID_PUBLIC_KEY`. Copy both keys and a contact subject into Supabase function secrets:
+
+   ```powershell
+   supabase secrets set VAPID_PUBLIC_KEY="<public-key>" VAPID_PRIVATE_KEY="<private-key>" VAPID_SUBJECT="mailto:saksham194567@gmail.com"
+   ```
+
+5. **Optional OCR for scanned PDFs.** Get a free API key at [ocr.space](https://ocr.space/ocrapi) and add it as a secret (without it, scanned PDFs still save and can be typed manually):
+
+   ```powershell
+   supabase secrets set OCR_API_KEY="<your-ocr-space-key>"
+   ```
+
+6. **Deploy the two Edge Functions** (they authorise requests themselves; `verify_jwt = false` is set in `supabase/config.toml`):
+
+   ```powershell
+   supabase functions deploy parse-timetable
+   supabase functions deploy notify-publish
+   ```
+
+7. **Configure the app.** Copy `pullout-app/.env.example` to `pullout-app/.env` and fill in:
+
+   ```dotenv
+   VITE_SUPABASE_URL=https://<your-project-ref>.supabase.co
+   VITE_SUPABASE_ANON_KEY=<anon-public-key>
+   VITE_VAPID_PUBLIC_KEY=<vapid-public-key>
+   ```
+
+   Restart `npm run dev` (or rebuild for production). Never put the Supabase service-role key or VAPID private key in the frontend env file.
+
+8. **First run.** Open **College**:
+   - Dean signs in with Google → creates the institute workspace.
+   - HOD signs in with Google → creates the department (e.g. CSE) and shares the join code.
+   - Students sign in with Google → enter the code → HOD approves them under **Members**.
+   - HOD creates a timetable (upload PDF or add rows), reviews the draft, and publishes. Students get an in-app alert and a phone push if they enabled alerts.
+
+> **Deploying the app:** env vars are baked in at build time. Build with the `.env` values present (or set `VITE_*` repository variables/secret in CI). Push notifications require HTTPS (or `localhost`) and, on iPhone/iPad, the app added to the Home Screen (iOS 16.4+). The service worker intentionally never caches app files, so updates are never stale.
+
 ### Run the showcase site
 
 ```powershell
@@ -131,14 +215,15 @@ Focus minutes and streak share Home's top card with readiness, so the score is a
 
 ## Data & privacy
 
-- Everything — exams, syllabus, expenses, sessions, profile and the running timer — lives in `localStorage` under **`pullout.state.v2`** (schema `version: 2`).
+- **Personal PullOut data** — exams, syllabus, expenses, sessions, profile and the running timer — lives in `localStorage` under **`pullout.state.v2`** (schema `version: 2`).
 - Legacy `pullout.state.v1` data and v1 backup files are migrated automatically on load or import.
 - **Settings → Export** writes a single JSON backup; **Import** restores it on any browser or device.
-- Nothing leaves the device. There is no account, no analytics and no server. (The showcase page loads Poppins and Inter from Google Fonts; the app itself makes no network requests.)
+- **College workspace (optional).** Nothing leaves the device unless you connect a Supabase project and sign in from the **College** tab. When enabled, only workspace data is stored in your Supabase project: your Google email and name, workspace membership/approval status, timetables (and uploaded timetable PDFs in a private bucket), announcements, roadmaps and progress, student card details, and push subscription endpoints. Row-Level Security limits each student's data to themselves and their department admins (plus the parent institute's Dean); pending members see nothing. Personal exams, syllabus, expenses and focus sessions are never uploaded — copying a timetable paper with **+ Add exam** creates a local copy only.
+- Without Supabase env vars, the app makes no network requests (the showcase page loads Poppins and Inter from Google Fonts).
 
 ## Tech stack
 
-- **App:** React 18, TypeScript 5, Vite 6, hand-written CSS with custom properties, hash-based routing. No UI framework, no state library, no backend.
+- **App:** React 18, TypeScript 5, Vite 6, hand-written CSS with custom properties, hash-based routing. No UI framework, no state library. Personal data has no backend; the optional College workspace uses Supabase (Auth, Postgres + RLS, Storage, Realtime, Edge Functions) and Web Push with VAPID.
 - **Showcase:** semantic HTML, one stylesheet, a small vanilla JS module (tabs, countdowns, timer demo, reveal animations).
 - **Brand:** Emerald `#10B981` on Obsidian `#0B0B0F`, Poppins for display and Inter for text, flat logo with no gradients or mascots.
 
@@ -149,4 +234,4 @@ Focus minutes and streak share Home's top card with readiness, so the score is a
 
 ## Status
 
-**Early access · v0.2.0 · Phase 1 shipped.** Free while in early access: no accounts, no payments, no cloud — the readiness loop, timer, countdowns, expenses and JSON export/import all work offline in the browser.
+**Early access · v0.2.0 · Phase 1 shipped + optional College workspace.** Free while in early access: no accounts, no payments, no cloud needed — the readiness loop, timer, countdowns, expenses and JSON export/import all work offline in the browser. The College workspace is opt-in and requires your own free Supabase project.
