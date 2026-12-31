@@ -45,6 +45,17 @@ Or serve the folder with anything else (`python -m http.server 5180`, Live Serve
 Every “Open PullOut” button points to `http://localhost:5173/` (the dev server of `../pullout-app`).
 Override it at runtime with `?app=https://your-app-url` or change the `data-app-link` hrefs in `index.html`.
 
+## Deployment
+
+Both sites deploy to **GitHub Pages** on every push to `main` through [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml):
+
+- **Showcase:** <https://saksham194567-bit.github.io/PullOut/>
+- **App:** <https://saksham194567-bit.github.io/PullOut/app/>
+
+The workflow builds `pullout-app` with `--base=/PullOut/app/`, builds `web` with `--base=/PullOut/`, points the showcase's **Open PullOut** buttons at the deployed app, copies the app build into `web/dist/app`, and publishes `web/dist` with `actions/deploy-pages`. No secrets are needed — it uses the workflow's `GITHUB_TOKEN`.
+
+The showcase is still served locally on port 5180 and the app on 5173; use `?app=` to override the app link at runtime.
+
 ## Notes
 
 - Live countdown dates use the same presets as the app (`JEE Main 2027 → 2027-01-24`, `Board Exams 2027 → 2027-02-15`, `End Semester Exams → 2027-04-20`). Update `data-date` / `data-compact` in `index.html` when presets change.
