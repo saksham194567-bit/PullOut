@@ -143,3 +143,31 @@ export const IconUpload = (p: P) => (
     <path d="M12 20.5v-11M7.5 14 12 9.5l4.5 4.5M4.5 4h15" />
   </Svg>
 );
+
+export const IconBuilding = (p: P) => (
+  <Svg {...p}>
+    <path d="M4 21V6.5L12 3l8 3.5V21" />
+    <path d="M2.5 21h19M9 21v-5h6v5M8 9h.01M12 9h.01M16 9h.01M8 12.5h.01M12 12.5h.01M16 12.5h.01" />
+  </Svg>
+);
+
+export const IconRefresh = (p: P) => (
+  <Svg {...p}>
+    <path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4" />
+  </Svg>
+);
+
+export const IconCopy = (p: P) => (
+  <Svg {...p}>
+    <rect x="8.5" y="8.5" width="11.5" height="12" rx="2.5" />
+    <path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6.5A2.5 2.5 0 0 0 4 6v8.5A2.5 2.5 0 0 0 6.5 17H8.5" />
+  </Svg>
+);
+
+export const IconUsers = (p: P) => (
+  <Svg {...p}>
+    <circle cx="9" cy="8" r="3.2" />
+    <path d="M3 20c.5-3.6 2.8-5.5 6-5.5s5.5 1.9 6 5.5" />
+    <path d="M16 5.2a3 3 0 0 1 0 5.6M17.5 14.8c2 .6 3.2 2.3 3.5 5.2" />
+  </Svg>
+);
