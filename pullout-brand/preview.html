@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PullOut — Logo Kit</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #070708; color: #F4F6F5; font-family: 'Segoe UI', Arial, sans-serif; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 44px 32px 56px; }
+  .top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 28px; }
+  h1 { font-size: 20px; letter-spacing: .01em; font-weight: 600; margin: 0; }
+  h1 span { color: #10B981; }
+  .sub { color: #8b9490; font-size: 13px; }
+  .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
+  .card { position: relative; border-radius: 22px; padding: 26px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; min-height: 300px; background: #101113; border: 1px solid rgba(255,255,255,.07); }
+  .card.light { background: #ffffff; border-color: #e6e8e7; }
+  .card.tile { background: #0d0e10; }
+  .card.tile.border { border: 1px solid rgba(16,185,129,.35); }
+  .tag { position: absolute; top: 16px; left: 20px; font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: #7b8580; }
+  .card.light .tag { color: #8a938e; }
+  .a { grid-column: span 6; } .b { grid-column: span 6; }
+  .half { grid-column: span 6; } .third { grid-column: span 4; } .quarter { grid-column: span 3; }
+  .icon-lg { width: 300px; height: 300px; }
+  .icon-md { width: 230px; height: 230px; }
+  .icon-inv { width: 230px; height: 230px; }
+  .mark { width: 200px; height: 200px; }
+  .lockup { width: 100%; max-width: 420px; height: auto; }
+  .sizes { display: flex; align-items: flex-end; gap: 26px; }
+  .sizes img { border-radius: 22%; }
+  .row { margin-top: 18px; }
+  .swatch { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; width: 100%; padding: 4px 6px; }
+  .swatch .dot { width: 46px; height: 46px; border-radius: 50%; }
+  .swatch .name { font-size: 15px; font-weight: 600; }
+  .swatch .hex { font-size: 13px; color: #8b9490; font-family: Consolas, monospace; }
+  .specs { text-align: left; font-size: 15px; line-height: 2; color: #dfe5e2; }
+  .specs b { color: #fff; font-weight: 600; }
+  .footer { margin-top: 26px; color: #6f7975; font-size: 12px; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>Pull<span>Out</span> — Logo Kit</h1>
+    <div class="sub">Breakout mark · flat vector · emerald + obsidian</div>
+  </div>
+
+  <div class="grid">
+    <div class="card tile a"><span class="tag">Primary app icon</span><img class="icon-lg" src="pullout-icon.svg" alt="PullOut app icon"></div>
+    <div class="card tile b"><span class="tag">Dark / inverse</span><img class="icon-inv" src="pullout-icon-inverse.svg" alt="PullOut inverse icon"></div>
+
+    <div class="card light half"><span class="tag">Lockup — light</span><img class="lockup" src="pullout-lockup-light.svg" alt="PullOut lockup light"></div>
+    <div class="card half"><span class="tag">Lockup — dark</span><img class="lockup" src="pullout-lockup-dark.svg" alt="PullOut lockup dark"></div>
+
+    <div class="card third"><span class="tag">Mark — emerald</span><img class="mark" src="pullout-mark.svg" alt="PullOut mark"></div>
+    <div class="card light third"><span class="tag">Mark — obsidian</span><img class="mark" src="pullout-mark-obsidian.svg" alt="PullOut mark obsidian"></div>
+    <div class="card third"><span class="tag">App icon sizes</span>
+      <div class="sizes">
+        <img src="pullout-icon.svg" style="width:64px;height:64px" alt="64">
+        <img src="pullout-icon.svg" style="width:40px;height:40px" alt="40">
+        <img src="pullout-icon.svg" style="width:24px;height:24px" alt="24">
+      </div>
+    </div>
+
+    <div class="card quarter"><span class="tag">Palette</span>
+      <div class="swatch">
+        <div class="dot" style="background:#10B981"></div><div><div class="name">Emerald Green</div><div class="hex">#10B981</div></div>
+        <div class="dot" style="background:#0B0B0F;border:1px solid rgba(255,255,255,.2)"></div><div><div class="name">Obsidian Black</div><div class="hex">#0B0B0F</div></div>
+        <div class="dot" style="background:#FFFFFF"></div><div><div class="name">White (optional)</div><div class="hex">#FFFFFF</div></div>
+      </div>
+    </div>
+    <div class="card quarter" style="grid-column: span 8; align-items:flex-start"><span class="tag">Construction</span>
+      <div class="specs">
+        <b>Canvas:</b> 128 × 128 &nbsp;·&nbsp; <b>Tile radius:</b> 30<br>
+        <b>Stroke:</b> 11 &nbsp;·&nbsp; <b>Arrow angle:</b> 45° &nbsp;·&nbsp; <b>Safe margin:</b> 16px &nbsp;·&nbsp; <b>Min size:</b> 24px
+      </div>
+    </div>
+  </div>
+
+  <div class="footer"><span>pullout-brand · vector master files</span><span>Emerald #10B981 · Obsidian #0B0B0F</span></div>
+</div>
+</body>
+</html>
