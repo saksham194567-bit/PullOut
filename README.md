@@ -16,6 +16,11 @@ An exam countdown and focus timer that also tells you what to study next.</p>
   <img alt="Local-first" src="https://img.shields.io/badge/data-local--first-0B0B0F?style=flat-square" />
 </p>
 
+<p align="center">
+  <a href="https://saksham194567-bit.github.io/PullOut/"><strong>Showcase</strong></a> ·
+  <a href="https://saksham194567-bit.github.io/PullOut/app/"><strong>Open the app</strong></a>
+</p>
+
 ---
 
 PullOut is a **local-first study planner for every kind of student** — School & Boards, JEE, NEET, college semesters, and Other / UPSC. It counts down to your exams, runs a deadline-based focus timer, and turns your syllabus into a **Readiness Score** so you always know which chapter to open next.
