@@ -1,0 +1,72 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  # The showcase is served at /PullOut/ and the app at /PullOut/app/.
+  APP_URL: https://saksham194567-bit.github.io/PullOut/app/
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            pullout-app/package-lock.json
+            web/package-lock.json
+
+      - name: Build the app (served at /app/)
+        working-directory: pullout-app
+        run: |
+          npm ci
+          npx vite build --base=/PullOut/app/
+
+      - name: Build the showcase (served at the site root)
+        working-directory: web
+        run: |
+          npm ci
+          npm run build -- --base=/PullOut/
+          node -e "const fs=require('fs');const p='dist/index.html';const s=fs.readFileSync(p,'utf8').split('http://localhost:5173/').join(process.env.APP_URL);fs.writeFileSync(p,s);"
+
+      - name: Assemble the site
+        run: |
+          mkdir -p web/dist/app
+          cp -r pullout-app/dist/. web/dist/app/
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
