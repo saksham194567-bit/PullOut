@@ -1,0 +1,1408 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>PullOut — Days left, and ready. | Exam readiness &amp; study timer</title>
+    <meta
+      name="description"
+      content="PullOut is an exam countdown and study timer with a Readiness Score. Track your syllabus chapter by chapter, get Today's Top 3, link focus sessions to chapters, and log exam expenses privately."
+    />
+    <meta name="theme-color" content="#0B0B0F" />
+    <meta property="og:title" content="PullOut — Days left, and ready." />
+    <meta
+      property="og:description"
+      content="A countdown tells you when. PullOut tells you what to study next: a weighted Readiness Score, Today's Top 3, chapter-linked focus sessions and optional per-exam expenses."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <!-- ============ SVG sprite ============ -->
+    <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+      <defs>
+        <symbol id="i-logo" viewBox="0 0 128 128">
+          <rect width="128" height="128" rx="30" fill="#10B981" />
+          <g fill="none" stroke="#0B0B0F" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M53 48H41.5A14 14 0 0 0 27.5 62V89.5A14 14 0 0 0 41.5 103.5H71.5A14 14 0 0 0 85.5 89.5V70" />
+            <path d="M48 79L102 25" />
+            <path d="M79 25H102V48" />
+          </g>
+        </symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
+        <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" /></symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 5.5l6.5 6.5L9 18.5" /></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" /></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2 19 12 8 18.8V5.2Z" fill="currentColor" stroke="none" /></symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24">
+          <rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none" />
+          <rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none" />
+        </symbol>
+        <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></symbol>
+        <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.6 2M9.5 2.5h5" /></symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3" /><path d="M3.5 10h17M8 3v4M16 3v4" /></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.5-3 7.5-7 9.5-4-2-7-5-7-9.5V6l7-3z" /><path d="M9 12l2.2 2.2L15 10" /></symbol>
+        <symbol id="i-battery" viewBox="0 0 24 24">
+          <rect x="2.5" y="7.5" width="16" height="9" rx="2.5" />
+          <path d="M21.5 11v2" />
+          <path d="M12.6 9.2 9.8 12.6h2.6l-.6 2.6 2.9-3.5h-2.6l.5-2.5z" fill="currentColor" stroke="none" />
+        </symbol>
+        <symbol id="i-devices" viewBox="0 0 24 24">
+          <rect x="2.5" y="5" width="13" height="9.5" rx="2" />
+          <path d="M6 18.5h6" />
+          <rect x="16.5" y="9" width="5" height="9.5" rx="1.6" />
+        </symbol>
+        <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7.5 18.5h9.75a4.25 4.25 0 0 0 .6-8.46A6.25 6.25 0 0 0 5.7 8.9 4.8 4.8 0 0 0 7.5 18.5z" /></symbol>
+        <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" /></symbol>
+        <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6l1-8z" /></symbol>
+        <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" /><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7L19 16z" /></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11M7.5 10l4.5 4.5L16.5 10M4.5 20h15" /></symbol>
+        <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20.5v-11M7.5 14 12 9.5l4.5 4.5M4.5 4h15" /></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+        <symbol id="i-quote" viewBox="0 0 24 24">
+          <path d="M9.6 6.6C6.4 7.7 4.8 10.1 4.8 13.4V17.4h5.3v-5.3H7.6c.1-1.5.8-2.6 2.5-3.3l-.5-2.2zm9.2 0c-3.2 1.1-4.8 3.5-4.8 6.8v4h5.3v-5.3H17c.1-1.5.8-2.6 2.5-3.3l-.7-2.2z" fill="currentColor" stroke="none" />
+        </symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" /><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" /></symbol>
+        <symbol id="i-book" viewBox="0 0 24 24">
+          <path d="M12 6.6C10.4 5.3 8.4 4.8 5.5 4.8v12.4c2.9 0 4.9.5 6.5 1.7 1.6-1.2 3.6-1.7 6.5-1.7V4.8c-2.9 0-4.9.5-6.5 1.8z" />
+          <path d="M12 6.6v12.3" />
+        </symbol>
+        <symbol id="i-wallet" viewBox="0 0 24 24">
+          <path d="M3.5 8A2.5 2.5 0 0 1 6 5.5h12A2.5 2.5 0 0 1 20.5 8v9a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 17z" />
+          <path d="M15.5 10.5h5V14h-5a1.75 1.75 0 0 1 0-3.5z" />
+        </symbol>
+        <symbol id="i-target" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="8.5" />
+          <circle cx="12" cy="12" r="4.5" />
+          <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none" />
+        </symbol>
+        <symbol id="i-repeat" viewBox="0 0 24 24">
+          <path d="M4 11.5A7.5 7.5 0 0 1 16.8 6l3.2 3" />
+          <path d="M20 4.5V9h-4.5" />
+          <path d="M20 12.5A7.5 7.5 0 0 1 7.2 18L4 15" />
+          <path d="M4 19.5V15h4.5" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ============ Header ============ -->
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="PullOut — back to top">
+          <svg class="brand-mark" aria-hidden="true"><use href="#i-logo" /></svg>
+          <span class="wordmark">Pull<span>Out</span></span>
+        </a>
+        <nav class="nav" id="primary-nav" aria-label="Primary">
+          <a href="#readiness" data-nav="readiness">Readiness</a>
+          <a href="#features" data-nav="features">Features</a>
+          <a href="#app" data-nav="app">Inside the app</a>
+          <a href="#pricing" data-nav="pricing">Pricing</a>
+          <a href="#faq" data-nav="faq">FAQ</a>
+          <a class="btn btn-primary nav-cta" href="http://localhost:5173/" data-app-link target="_blank" rel="noopener">
+            Open PullOut <svg class="ico" aria-hidden="true"><use href="#i-arrow-ur" /></svg>
+          </a>
+        </nav>
+        <div class="header-actions">
+          <a class="btn btn-primary btn-sm header-cta" href="http://localhost:5173/" data-app-link target="_blank" rel="noopener">
+            Open PullOut <svg class="ico" aria-hidden="true"><use href="#i-arrow-ur" /></svg>
+          </a>
+          <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+            <svg class="ico ico-menu" aria-hidden="true"><use href="#i-menu" /></svg>
+            <svg class="ico ico-x" aria-hidden="true"><use href="#i-close" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ============ Hero ============ -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="badge" data-reveal><span class="badge-dot"></span> Early access · Readiness is live in v0.2.0</p>
+            <h1 class="hero-title" id="hero-title" data-reveal style="--d: 60ms">
+              Days left,<br />and <span class="accent">ready<span class="dot">.</span></span>
+            </h1>
+            <p class="lede" data-reveal style="--d: 120ms">
+              PullOut is an exam countdown and study timer that also tells you what to study next. Weight your syllabus
+              chapter by chapter, watch your Readiness Score move, pick from Today’s Top 3, and tie every focus session
+              to the chapter it’s for.
+            </p>
+            <div class="hero-cta" data-reveal style="--d: 180ms">
+              <a class="btn btn-primary btn-lg" href="http://localhost:5173/" data-app-link target="_blank" rel="noopener">
+                Open PullOut <svg class="ico" aria-hidden="true"><use href="#i-arrow-ur" /></svg>
+              </a>
+              <a class="btn btn-ghost btn-lg" href="#readiness">
+                See the readiness loop <svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+            </div>
+            <ul class="hero-points" data-reveal style="--d: 240ms">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg> No account needed to try</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg> Readiness + Top 3 + heatmap</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg> JSON export &amp; import</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg> Tested down to 320px</li>
+            </ul>
+          </div>
+
+          <div class="hero-stage" data-reveal style="--d: 160ms">
+            <div class="float-card float-a" aria-hidden="true">
+              <span class="float-ico"><svg class="ico"><use href="#i-target" /></svg></span>
+              <div><b>Today’s Top 3</b><span>Weakest chapters first. Tap Focus to begin.</span></div>
+            </div>
+
+            <div class="phone phone-hero" aria-hidden="true">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <div class="ps-top">
+                  <span class="ps-brand">
+                    <svg class="ps-logo"><use href="#i-logo" /></svg>
+                    <span class="wordmark">Pull<span>Out</span></span>
+                  </span>
+                  <span class="ps-pill-soft">25 min today</span>
+                </div>
+                <p class="ps-eyebrow">Good morning</p>
+                <p class="ps-h1">Ready, Aarav.</p>
+
+                <!-- Readiness + focus -->
+                <div class="ps-card ps-card-hero ps-dual">
+                  <div class="ps-dual-top">
+                    <span class="ps-ring">
+                      <svg viewBox="0 0 44 44">
+                        <circle cx="22" cy="22" r="18" class="fr-track" />
+                        <circle cx="22" cy="22" r="18" class="fr-prog" style="stroke-dasharray: 113.1; stroke-dashoffset: 58.8" />
+                      </svg>
+                      <b>48<small>%</small></b>
+                    </span>
+                    <div class="ps-dual-txt">
+                      <span class="ps-kicker">Readiness</span>
+                      <span class="ps-dual-name">JEE Main 2027</span>
+                      <span class="ps-dual-sub">2 of 8 chapters mastered</span>
+                    </div>
+                    <div class="ps-dual-side">
+                      <span class="ps-kicker">Focused today</span>
+                      <span class="ps-dual-big">25<small>m</small></span>
+                      <span class="ps-dual-sub ps-dual-streak">2 day streak</span>
+                    </div>
+                  </div>
+                  <div class="ps-dual-stats">
+                    <div><b>2/8</b><span>Chapters mastered</span></div>
+                    <div><b>3</b><span>Revision due</span></div>
+                    <div><b>330<small>m</small></b><span>All time</span></div>
+                  </div>
+                </div>
+
+                <!-- Countdown -->
+                <div class="ps-card ps-card-hero ps-cd-card">
+                  <div class="ps-cd-top">
+                    <span class="ps-pill">Next exam</span>
+                    <span class="ps-date">24 Jan 2027</span>
+                  </div>
+                  <div class="ps-exam-name">JEE Main 2027</div>
+                  <div class="ps-cd ps-cd-sm" data-countdown data-date="2027-01-24">
+                    <div class="ps-cd-cell"><b data-u="d">23</b><span>Days</span></div>
+                    <div class="ps-cd-cell"><b data-u="h">14</b><span>Hours</span></div>
+                    <div class="ps-cd-cell"><b data-u="m">56</b><span>Min</span></div>
+                    <div class="ps-cd-cell"><b data-u="s">53</b><span>Sec</span></div>
+                  </div>
+                </div>
+
+                <!-- Today's top 3 -->
+                <div class="ps-card ps-card-list">
+                  <div class="ps-card-head">
+                    <b class="ps-card-title">Today’s top 3</b>
+                    <span class="ps-mini-pill">Weakest first</span>
+                  </div>
+                  <div class="ps-targets">
+                    <div class="ps-target">
+                      <span class="ps-target-n">1</span>
+                      <div class="ps-target-main"><b>Chemical Bonding</b><small>Chemistry · Not started</small></div>
+                      <span class="ps-go">Focus</span>
+                    </div>
+                    <div class="ps-target">
+                      <span class="ps-target-n">2</span>
+                      <div class="ps-target-main"><b>Thermodynamics</b><small>Physics · Not started</small></div>
+                      <span class="ps-go">Focus</span>
+                    </div>
+                    <div class="ps-target">
+                      <span class="ps-target-n">3</span>
+                      <div class="ps-target-main"><b>Probability</b><small>Mathematics · Not started</small></div>
+                      <span class="ps-go">Focus</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Revision due -->
+                <div class="ps-card ps-card-list">
+                  <div class="ps-card-head">
+                    <b class="ps-card-title">Revision due</b>
+                    <span class="ps-mini-pill">3 to revisit</span>
+                  </div>
+                  <div class="ps-targets">
+                    <div class="ps-target">
+                      <span class="ps-target-ico"><svg class="ico"><use href="#i-book" /></svg></span>
+                      <div class="ps-target-main"><b>Electrostatics</b><small>Physics · Done</small></div>
+                      <span class="ps-go">Revise</span>
+                    </div>
+                    <div class="ps-target">
+                      <span class="ps-target-ico"><svg class="ico"><use href="#i-book" /></svg></span>
+                      <div class="ps-target-main"><b>Optics</b><small>Physics · Revised</small></div>
+                      <span class="ps-go">Mock</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="float-card float-b" aria-hidden="true">
+              <span class="float-ring">
+                <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" class="fr-track" /><circle cx="18" cy="18" r="15" class="fr-prog" /></svg>
+                <svg class="ico"><use href="#i-timer" /></svg>
+              </span>
+              <div><b>Session recovered</b><span>The timer kept counting while the app was closed.</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Stats strip ============ -->
+      <section class="stats" aria-label="PullOut at a glance">
+        <div class="container">
+          <div class="stats-grid" data-reveal>
+            <div class="stat">
+              <span class="stat-num">5</span>
+              <span class="stat-label">student tracks — School &amp; Boards, JEE, NEET, college semester, other</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">3 <small>picks</small></span>
+              <span class="stat-label">Today’s Top 3, ranked by status, chapter weight and exam date</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">16 <small>wks</small></span>
+              <span class="stat-label">of study activity on one Home heatmap, in five intensity levels</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">320<small>px</small></span>
+              <span class="stat-label">smallest screen every button is tested at</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ The readiness loop (Phase 1) ============ -->
+      <section class="section section-alt" id="readiness" aria-labelledby="readiness-title">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">New in v0.2.0 · Phase 1</p>
+            <h2 class="section-title" id="readiness-title">Days left is not a plan. Readiness is.</h2>
+            <p class="lede">
+              Most exam apps stop at the countdown. PullOut keeps going: it turns your syllabus into a readiness score,
+              picks three chapters for today, and ties every focus session to what you actually need to study.
+            </p>
+          </div>
+
+          <ol class="loop" data-reveal aria-label="The PullOut readiness loop">
+            <li class="loop-step">
+              <span class="loop-n">1</span>
+              <div><b>Add your syllabus</b><span>Subjects → chapters, each with a weight and a status.</span></div>
+            </li>
+            <li class="loop-step">
+              <span class="loop-n">2</span>
+              <div><b>Get a Readiness Score</b><span>Weighted by chapter weight and progress, from 0 to 100%.</span></div>
+            </li>
+            <li class="loop-step">
+              <span class="loop-n">3</span>
+              <div><b>Study Today’s Top 3</b><span>Weakest first, heavier weight first, sooner exam first.</span></div>
+            </li>
+            <li class="loop-step">
+              <span class="loop-n">4</span>
+              <div><b>Watch it move</b><span>Finish a session on a new chapter and it moves to Learning.</span></div>
+            </li>
+          </ol>
+
+          <div class="ready-grid">
+            <article class="ready-card" data-reveal>
+              <div class="ready-top">
+                <span class="ready-ico"><svg class="ico" aria-hidden="true"><use href="#i-list" /></svg></span>
+                <span class="ready-code">D1 · Templates</span>
+              </div>
+              <h3>One app for every kind of student.</h3>
+              <p>
+                Pick your track — School &amp; Boards, JEE, NEET, College semester or Other / UPSC — and exam templates
+                plus subject suggestions follow. Change it any time in Settings.
+              </p>
+              <div class="ready-visual" aria-hidden="true">
+                <div class="fchip-row">
+                  <span class="fchip">School &amp; Boards</span>
+                  <span class="fchip is-on"><svg class="ico"><use href="#i-check" /></svg> JEE</span>
+                  <span class="fchip">NEET</span>
+                  <span class="fchip">College semester</span>
+                  <span class="fchip">Other / UPSC</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="ready-card" data-reveal style="--d: 60ms">
+              <div class="ready-top">
+                <span class="ready-ico"><svg class="ico" aria-hidden="true"><use href="#i-target" /></svg></span>
+                <span class="ready-code">D2 · Readiness</span>
+              </div>
+              <h3>A Readiness Score you can trust.</h3>
+              <p>
+                Every chapter gets a weight from 1 to 100 and a status: Not started → Learning → Done → Revised →
+                Mock-tested. Readiness is weighted by both, so the score reflects what actually matters.
+              </p>
+              <div class="ready-visual" aria-hidden="true">
+                <div class="ready-ring-row">
+                  <span class="ps-ring">
+                    <svg viewBox="0 0 44 44">
+                      <circle cx="22" cy="22" r="18" class="fr-track" />
+                      <circle cx="22" cy="22" r="18" class="fr-prog" style="stroke-dasharray: 113.1; stroke-dashoffset: 58.8" />
+                    </svg>
+                    <b>48<small>%</small></b>
+                  </span>
+                  <div class="ready-ring-txt">
+                    <b>JEE Main 2027 · 48% ready</b>
+                    <span>Physics 54% · Chemistry 20% · Mathematics 75%</span>
+                    <span>2 of 8 chapters mastered — revised or mock-tested</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="ready-card" data-reveal style="--d: 120ms">
+              <div class="ready-top">
+                <span class="ready-ico"><svg class="ico" aria-hidden="true"><use href="#i-sparkle" /></svg></span>
+                <span class="ready-code">D3 · Today’s Top 3</span>
+              </div>
+              <h3>Three chapters. Weakest first.</h3>
+              <p>
+                Home picks up to three chapters from upcoming exams — least-progressed status first, heavier weight
+                first, sooner exam first. Mock-tested chapters drop out. One tap opens Focus with the chapter selected.
+              </p>
+              <div class="feat-picks ready-visual" aria-hidden="true">
+                <div class="feat-pick"><i>1</i><span class="feat-pick-main"><b>Chemical Bonding</b><small>Chemistry · Not started</small></span><span class="feat-pick-go">Focus</span></div>
+                <div class="feat-pick"><i>2</i><span class="feat-pick-main"><b>Thermodynamics</b><small>Physics · Not started</small></span><span class="feat-pick-go">Focus</span></div>
+                <div class="feat-pick"><i>3</i><span class="feat-pick-main"><b>Probability</b><small>Mathematics · Not started</small></span><span class="feat-pick-go">Focus</span></div>
+              </div>
+            </article>
+
+            <article class="ready-card" data-reveal>
+              <div class="ready-top">
+                <span class="ready-ico"><svg class="ico" aria-hidden="true"><use href="#i-timer" /></svg></span>
+                <span class="ready-code">D4 · Chapter-linked focus</span>
+              </div>
+              <h3>Finish a session. Move the chapter.</h3>
+              <p>
+                Tag any focus session to an exam, subject and chapter, and pick a goal — Learn, Practice, Revise or Mock.
+                When a session completes on a Not started chapter, it moves to Learning and tells you so.
+              </p>
+              <div class="ready-visual" aria-hidden="true">
+                <div class="ready-goals">
+                  <span class="fchip">Learn</span>
+                  <span class="fchip is-on">Practice</span>
+                  <span class="fchip">Revise</span>
+                  <span class="fchip">Mock</span>
+                </div>
+                <p class="ready-note"><svg class="ico"><use href="#i-book" /></svg> Rotational Motion · Physics · Practice · 25 min</p>
+              </div>
+            </article>
+
+            <article class="ready-card" data-reveal style="--d: 60ms">
+              <div class="ready-top">
+                <span class="ready-ico"><svg class="ico" aria-hidden="true"><use href="#i-repeat" /></svg></span>
+                <span class="ready-code">D5 · Revision due</span>
+              </div>
+              <h3>Revision that comes back around.</h3>
+              <p>
+                Chapters you’ve studied once resurface on Home so they don’t fade: Done chapters get a Revise nudge,
+                Revised chapters get a Mock nudge. Lightweight spaced revision, no reminder spam required.
+              </p>
+              <div class="feat-picks ready-visual" aria-hidden="true">
+                <div class="feat-pick"><span class="feat-pick-ico"><svg class="ico"><use href="#i-book" /></svg></span><span class="feat-pick-main"><b>Electrostatics</b><small>Physics · Done</small></span><span class="feat-pick-go">Revise</span></div>
+                <div class="feat-pick"><span class="feat-pick-ico"><svg class="ico"><use href="#i-book" /></svg></span><span class="feat-pick-main"><b>Optics</b><small>Physics · Revised</small></span><span class="feat-pick-go">Mock</span></div>
+              </div>
+            </article>
+
+            <article class="ready-card" data-reveal style="--d: 120ms">
+              <div class="ready-top">
+                <span class="ready-ico"><svg class="ico" aria-hidden="true"><use href="#i-wallet" /></svg></span>
+                <span class="ready-code">D6 · Exam expenses</span>
+              </div>
+              <h3>What the exam costs — if you want to track it.</h3>
+              <p>
+                Log application fees, books, coaching and materials per exam. It’s off by default for every exam, hides
+                in one tap without deleting anything, and never appears on Home.
+              </p>
+              <div class="feat-money ready-visual" aria-hidden="true">
+                <div class="feat-money-total"><span>JEE Main 2027 · total spend</span><b>₹27,350</b></div>
+                <div class="feat-money-tags"><span>Exam fee ₹1,000</span><span>Books ₹2,350</span><span>Coaching ₹24,000</span></div>
+              </div>
+            </article>
+          </div>
+
+          <p class="footnote" data-reveal>
+            All six ship in app v0.2.0 and store data only in your browser. Syllabus is typed in manually today — PDF /
+            photo import (OCR), reminders, mock-test logs, widgets and cloud backup are planned for Phase 2; AI study
+            plans, adaptive targets and cross-device Premium are planned for Phase 3.
+            <a class="foot-link" href="#faq">See what’s planned →</a>
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ Why PullOut ============ -->
+      <section class="section" id="why" aria-labelledby="why-title">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">Why PullOut</p>
+            <h2 class="section-title" id="why-title">The app students loved — minus the parts that broke.</h2>
+            <p class="lede">
+              Exam Countdown &amp; Study Planner earned 4.6★ and 100K+ downloads, along with a long list of reviews about
+              timers that stopped, purchases that didn’t follow, and setup screens that wouldn’t let go. PullOut keeps
+              what worked and answers every complaint with a feature.
+            </p>
+          </div>
+
+          <div class="why-grid">
+            <article class="why-card" data-reveal>
+              <svg class="quote-mark" aria-hidden="true"><use href="#i-quote" /></svg>
+              <p class="quote">“It stopped working a day after I set the timer.”</p>
+              <div class="fix">
+                <span class="pill pill-emerald"><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg> F1 · Reliable timer</span>
+                <p class="fix-text">
+                  <strong>Timers run on real deadlines.</strong> The remaining time is calculated from the deadline, not from
+                  ticks — close the app, refresh, even reboot. The session finishes and logs itself when you return.
+                </p>
+              </div>
+            </article>
+
+            <article class="why-card" data-reveal style="--d: 60ms">
+              <svg class="quote-mark" aria-hidden="true"><use href="#i-quote" /></svg>
+              <p class="quote">“I was stuck on the last intro page — I couldn’t even finish setting it up.”</p>
+              <div class="fix">
+                <span class="pill pill-emerald"><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg> F3 · Guided onboarding</span>
+                <p class="fix-text">
+                  <strong>Setup is three skippable steps.</strong> Name and what you’re preparing for, next exam, done.
+                  Every step has a Skip, progress saves as you go, and you always land on your Home screen — never a dead end.
+                </p>
+              </div>
+            </article>
+
+            <article class="why-card" data-reveal>
+              <svg class="quote-mark" aria-hidden="true"><use href="#i-quote" /></svg>
+              <p class="quote">“How do I add an exam? It only shows JEE Mains.”</p>
+              <div class="fix">
+                <span class="pill pill-emerald"><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg> F4 · Exam management</span>
+                <p class="fix-text">
+                  <strong>Exams are yours to add.</strong> Pick a template — JEE Main, NEET UG, UPSC Prelims, Board Exams
+                  or End Semester — or type any name and date in seconds. Then add subjects, chapters and expenses inside it.
+                </p>
+              </div>
+            </article>
+
+            <article class="why-card" data-reveal style="--d: 60ms">
+              <svg class="quote-mark" aria-hidden="true"><use href="#i-quote" /></svg>
+              <p class="quote">“Paid for Premium on Android — Windows still says free version.”</p>
+              <p class="quote quote-2">“Money was deducted, but Premium never activated.”</p>
+              <div class="fix">
+                <span class="pill pill-planned"><svg class="ico" aria-hidden="true"><use href="#i-lock" /></svg> F2 · One account, one entitlement · Planned</span>
+                <p class="fix-text">
+                  <strong>Buy once, unlocked everywhere — once accounts ship.</strong> Premium will be verified server-side
+                  and cached for offline use, so it follows your account across Android, iOS and the web. If a device can’t
+                  verify, it says so. PullOut is free during early access; payments are not live yet.
+                </p>
+              </div>
+            </article>
+
+            <article class="why-card" data-reveal>
+              <svg class="quote-mark" aria-hidden="true"><use href="#i-quote" /></svg>
+              <p class="quote">“I can’t scroll after the last page — the button is cut off.”</p>
+              <div class="fix">
+                <span class="pill pill-emerald"><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg> F5 · Mobile-safe UI</span>
+                <p class="fix-text">
+                  <strong>Nothing gets cut off.</strong> A mobile-first layout with safe-area insets and every primary
+                  action reachable down to 320px wide, checked at 320, 360, 390, 768 and 1280px before release.
+                </p>
+              </div>
+            </article>
+
+            <article class="why-card" data-reveal style="--d: 60ms">
+              <svg class="quote-mark" aria-hidden="true"><use href="#i-quote" /></svg>
+              <p class="quote">“All my all-time stats were deleted.”</p>
+              <div class="fix">
+                <span class="pill pill-emerald"><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg> F6 · Data safety</span>
+                <p class="fix-text">
+                  <strong>Today: one-file export and import.</strong> Exams, syllabus, expenses, sessions and the running
+                  timer go into a single JSON file you can import on any device — v1 backups migrate automatically.
+                  Encrypted cloud backup and version history are planned for Phase 2.
+                </p>
+              </div>
+            </article>
+
+            <article class="why-card" data-reveal>
+              <svg class="quote-mark" aria-hidden="true"><use href="#i-quote" /></svg>
+              <p class="quote">“It damages battery health.”</p>
+              <div class="fix">
+                <span class="pill pill-emerald"><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg> F7 · Battery-friendly</span>
+                <p class="fix-text">
+                  <strong>Quiet on the battery.</strong> No wake locks, no background polling. PullOut stores the deadline
+                  and does the maths when you look again — nothing burns while you study.
+                </p>
+              </div>
+            </article>
+
+            <article class="why-card" data-reveal style="--d: 60ms">
+              <svg class="quote-mark" aria-hidden="true"><use href="#i-quote" /></svg>
+              <p class="quote">“The countdown could be better.”</p>
+              <div class="fix">
+                <span class="pill pill-emerald"><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg> F8 · Countdown quality</span>
+                <p class="fix-text">
+                  <strong>Countdowns you can trust.</strong> Days, hours, minutes and seconds computed from the exam
+                  deadline and shown live on Home and Exams. Per-exam reminders are planned for Phase 2.
+                </p>
+              </div>
+            </article>
+
+            <article class="why-card why-kept" data-reveal>
+              <div>
+                <svg class="quote-mark" aria-hidden="true"><use href="#i-quote" /></svg>
+                <p class="quote">“I love this app for discipline.”</p>
+              </div>
+              <div class="fix">
+                <span class="pill pill-solid"><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg> Kept — and made dependable</span>
+                <p class="fix-text">
+                  <strong>Streaks, focus sessions, countdowns and syllabus planning</strong> all stay, and the readiness
+                  loop builds on them. AI-generated study plans are planned for Phase 3, priced separately.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <p class="footnote" data-reveal>
+            Quotes are paraphrased from public Play Store reviews of Exam Countdown &amp; Study Planner. Feature codes
+            (F1–F8, D1–D6) follow the PullOut PRD; anything marked Planned is not yet available.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ Features ============ -->
+      <section class="section section-alt" id="features" aria-labelledby="features-title">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">Under the hood</p>
+            <h2 class="section-title" id="features-title">Built to be depended on.</h2>
+            <p class="lede">
+              The readiness loop only helps if the basics never get in the way. Here’s the reliability work from the
+              reviews — plus what’s still on the roadmap, clearly labelled as planned.
+            </p>
+          </div>
+
+          <div class="feat-grid">
+            <article class="feat feat-wide" data-reveal>
+              <div class="feat-copy">
+                <span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="#i-timer" /></svg></span>
+                <p class="feat-tag">F1 · Reliable timer <span class="tag-live">Live</span></p>
+                <h3>A timer that keeps its promise.</h3>
+                <p>
+                  Start a session and it runs on a real deadline, not on ticks. Pause, resume, or close the app entirely
+                  — when you come back it resumes where it should, or logs the finished session for you. Tag it to a
+                  chapter and a goal, and a completed first session moves that chapter to Learning.
+                </p>
+              </div>
+              <div class="feat-ring" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <circle class="fr-track" cx="60" cy="60" r="50" />
+                  <circle class="fr-prog" cx="60" cy="60" r="50" />
+                </svg>
+                <div class="feat-ring-center"><small>Focusing</small><b>18:12</b><span>of 25 min</span></div>
+              </div>
+            </article>
+
+            <article class="feat" data-reveal style="--d: 60ms">
+              <span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="#i-calendar" /></svg></span>
+              <p class="feat-tag">F8 · Countdown quality <span class="tag-live">Live</span></p>
+              <h3>Every second, accounted for.</h3>
+              <p>
+                Countdowns are computed from each exam’s deadline and tick down live — days, hours, minutes, seconds.
+                Per-exam reminders are planned for Phase 2.
+              </p>
+              <div class="mini-cd" data-countdown data-date="2027-01-24" aria-hidden="true">
+                <div><b data-u="d">23</b><span>d</span></div>
+                <div><b data-u="h">14</b><span>h</span></div>
+                <div><b data-u="m">56</b><span>m</span></div>
+                <div><b data-u="s">53</b><span>s</span></div>
+              </div>
+            </article>
+
+            <article class="feat" data-reveal>
+              <span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="#i-sparkle" /></svg></span>
+              <p class="feat-tag">F3 · Guided onboarding <span class="tag-live">Live</span></p>
+              <h3>Three steps. Every one skippable.</h3>
+              <p>
+                Say what to call you and what you’re preparing for, add an exam from a track-matched template, and you’re
+                in. Quit halfway and you’ll pick up where you left off — never trapped on an intro page.
+              </p>
+              <div class="feat-steps" aria-hidden="true">
+                <span class="fs-dot is-done">1</span><i></i>
+                <span class="fs-dot is-done">2</span><i></i>
+                <span class="fs-dot">3</span>
+                <em>Skip anytime</em>
+              </div>
+            </article>
+
+            <article class="feat" data-reveal style="--d: 60ms">
+              <span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="#i-list" /></svg></span>
+              <p class="feat-tag">F4 · Exam management <span class="tag-live">Live</span></p>
+              <h3>Presets for speed. Custom for everything else.</h3>
+              <p>
+                Start from JEE Main 2027, NEET UG 2027, UPSC Prelims 2027, Board Exams 2027 or End Semester Exams — or
+                add any exam with your own name and date. Subjects, chapters and expenses live inside each exam.
+              </p>
+              <div class="feat-chips" aria-hidden="true">
+                <span class="fchip is-on"><svg class="ico"><use href="#i-check" /></svg> JEE Main 2027</span>
+                <span class="fchip is-add">+ Physics Midterm</span>
+              </div>
+            </article>
+
+            <article class="feat" data-reveal style="--d: 120ms">
+              <span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="#i-shield" /></svg></span>
+              <p class="feat-tag">F6 · Data safety <span class="tag-live">Export live</span></p>
+              <h3>Yours to keep — and to take.</h3>
+              <p>
+                One-file JSON export and import covers exams, syllabus, expenses, sessions and the running timer; older
+                v1 backups migrate on import. Encrypted cloud backup and version history are planned for Phase 2 —
+                until then, nothing leaves your device.
+              </p>
+              <div class="feat-file" aria-hidden="true">
+                <svg class="ico"><use href="#i-download" /></svg>
+                <span>pullout-backup-2026-12-31.json</span>
+              </div>
+            </article>
+
+            <article class="feat" data-reveal>
+              <span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="#i-lock" /></svg></span>
+              <p class="feat-tag">F5 · Mobile-safe UI <span class="tag-live">Live</span></p>
+              <h3>Made for the phone you already own.</h3>
+              <p>
+                A mobile-first layout with safe-area support and large touch targets, checked from 320px up to desktop.
+                On short phones the Focus screen compacts so Start focus clears the bottom nav.
+              </p>
+              <div class="feat-ruler" aria-hidden="true">
+                <span>320px</span><span>360px</span><span>390px</span><span>768px</span><span class="is-on">1280px</span>
+              </div>
+            </article>
+
+            <article class="feat" data-reveal style="--d: 60ms">
+              <span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="#i-battery" /></svg></span>
+              <p class="feat-tag">F7 · Battery-friendly <span class="tag-live">Live</span></p>
+              <h3>Quiet on the battery.</h3>
+              <p>
+                PullOut doesn’t keep the screen awake, hold a wake lock or poll in the background. A deadline is cheap to
+                store — so your battery stays yours.
+              </p>
+              <div class="feat-chips" aria-hidden="true">
+                <span class="fchip">No wake locks</span>
+                <span class="fchip">No polling</span>
+              </div>
+            </article>
+
+            <article class="feat is-planned" data-reveal style="--d: 120ms">
+              <span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="#i-devices" /></svg></span>
+              <p class="feat-tag is-planned">F2 · Cross-platform entitlement <span class="tag-planned">Planned · Phase 3</span></p>
+              <h3>Buy once. Unlocked everywhere.</h3>
+              <p>
+                Planned for Phase 3: one account, one entitlement, verified on the server and cached for offline use, so
+                Premium follows you across Android, iOS and the web. A failed check will tell you why instead of hiding
+                it. PullOut is free during early access — nothing is on sale yet.
+              </p>
+              <div class="feat-sync" aria-hidden="true">
+                <span>Android</span><i></i><span>iOS</span><i></i><span>Web</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Inside the app (interactive tour) ============ -->
+      <section class="section" id="app" aria-labelledby="app-title">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">Inside the app</p>
+            <h2 class="section-title" id="app-title">Five screens. One clear next step.</h2>
+            <p class="lede">
+              This is the real interface, not a picture of one. Switch screens, then press <em>Start focus</em> — the
+              ring runs on the same deadline logic the app uses.
+            </p>
+          </div>
+
+          <div class="tour-grid">
+            <div class="tour-tabs" role="tablist" aria-label="App screens" aria-orientation="vertical" data-reveal>
+              <button class="tour-tab" type="button" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true">
+                <span class="tour-num">01</span>
+                <span class="tour-body">
+                  <span class="tour-name">Home</span>
+                  <span class="tour-desc">Readiness, Today’s Top 3 and revision due — with your next exam counting down beside them.</span>
+                </span>
+              </button>
+              <button class="tour-tab" type="button" role="tab" id="tab-focus" aria-controls="panel-focus" aria-selected="false" tabindex="-1">
+                <span class="tour-num">02</span>
+                <span class="tour-body">
+                  <span class="tour-name">Focus</span>
+                  <span class="tour-desc">A deadline-based timer you can tag to a chapter and a goal. Try it — it runs.</span>
+                </span>
+              </button>
+              <button class="tour-tab" type="button" role="tab" id="tab-exams" aria-controls="panel-exams" aria-selected="false" tabindex="-1">
+                <span class="tour-num">03</span>
+                <span class="tour-body">
+                  <span class="tour-name">Exams</span>
+                  <span class="tour-desc">Every exam with its readiness bar and optional spend. Presets or your own date.</span>
+                </span>
+              </button>
+              <button class="tour-tab" type="button" role="tab" id="tab-syllabus" aria-controls="panel-syllabus" aria-selected="false" tabindex="-1">
+                <span class="tour-num">04</span>
+                <span class="tour-body">
+                  <span class="tour-name">Syllabus</span>
+                  <span class="tour-desc">Inside an exam: readiness ring, subjects, tappable chapter statuses and expenses.</span>
+                </span>
+              </button>
+              <button class="tour-tab" type="button" role="tab" id="tab-settings" aria-controls="panel-settings" aria-selected="false" tabindex="-1">
+                <span class="tour-num">05</span>
+                <span class="tour-body">
+                  <span class="tour-name">Settings</span>
+                  <span class="tour-desc">Your track, your name, your data — export a full JSON backup whenever you like.</span>
+                </span>
+              </button>
+            </div>
+
+            <div class="tour-stage" data-reveal style="--d: 100ms">
+              <div class="phone phone-tour">
+                <div class="phone-notch" aria-hidden="true"></div>
+                <div class="phone-screen">
+                  <!-- Home -->
+                  <div class="tpanel" role="tabpanel" id="panel-home" aria-labelledby="tab-home" tabindex="0">
+                    <div class="ps-top">
+                      <span class="ps-brand">
+                        <svg class="ps-logo" aria-hidden="true"><use href="#i-logo" /></svg>
+                        <span class="wordmark">Pull<span>Out</span></span>
+                      </span>
+                      <span class="ps-pill-soft">25 min today</span>
+                    </div>
+                    <p class="ps-eyebrow">Good morning</p>
+                    <p class="ps-h1">Ready, Aarav.</p>
+
+                    <div class="ps-card ps-card-hero ps-dual">
+                      <div class="ps-dual-top">
+                        <span class="ps-ring" role="img" aria-label="Readiness 48 percent">
+                          <svg viewBox="0 0 44 44" aria-hidden="true">
+                            <circle cx="22" cy="22" r="18" class="fr-track" />
+                            <circle cx="22" cy="22" r="18" class="fr-prog" style="stroke-dasharray: 113.1; stroke-dashoffset: 58.8" />
+                          </svg>
+                          <b>48<small>%</small></b>
+                        </span>
+                        <div class="ps-dual-txt">
+                          <span class="ps-kicker">Readiness</span>
+                          <span class="ps-dual-name">JEE Main 2027</span>
+                          <span class="ps-dual-sub">2 of 8 chapters mastered</span>
+                        </div>
+                        <div class="ps-dual-side">
+                          <span class="ps-kicker">Focused today</span>
+                          <span class="ps-dual-big">25<small>m</small></span>
+                          <span class="ps-dual-sub ps-dual-streak">2 day streak</span>
+                        </div>
+                      </div>
+                      <div class="ps-dual-stats">
+                        <div><b>2/8</b><span>Chapters mastered</span></div>
+                        <div><b>3</b><span>Revision due</span></div>
+                        <div><b>330<small>m</small></b><span>All time</span></div>
+                      </div>
+                    </div>
+
+                    <div class="ps-card ps-card-hero ps-cd-card">
+                      <div class="ps-cd-top">
+                        <span class="ps-pill">Next exam</span>
+                        <span class="ps-date">24 Jan 2027</span>
+                      </div>
+                      <div class="ps-exam-name">JEE Main 2027</div>
+                      <div class="ps-cd ps-cd-sm" data-countdown data-date="2027-01-24" role="timer" aria-label="Time left until JEE Main 2027">
+                        <div class="ps-cd-cell"><b data-u="d">23</b><span>Days</span></div>
+                        <div class="ps-cd-cell"><b data-u="h">14</b><span>Hours</span></div>
+                        <div class="ps-cd-cell"><b data-u="m">56</b><span>Min</span></div>
+                        <div class="ps-cd-cell"><b data-u="s">53</b><span>Sec</span></div>
+                      </div>
+                    </div>
+
+                    <div class="ps-card ps-card-list">
+                      <div class="ps-card-head">
+                        <b class="ps-card-title">Today’s top 3</b>
+                        <span class="ps-mini-pill">Weakest first</span>
+                      </div>
+                      <div class="ps-targets">
+                        <div class="ps-target">
+                          <span class="ps-target-n">1</span>
+                          <div class="ps-target-main"><b>Chemical Bonding</b><small>Chemistry · Not started</small></div>
+                          <span class="ps-go">Focus</span>
+                        </div>
+                        <div class="ps-target">
+                          <span class="ps-target-n">2</span>
+                          <div class="ps-target-main"><b>Thermodynamics</b><small>Physics · Not started</small></div>
+                          <span class="ps-go">Focus</span>
+                        </div>
+                        <div class="ps-target">
+                          <span class="ps-target-n">3</span>
+                          <div class="ps-target-main"><b>Probability</b><small>Mathematics · Not started</small></div>
+                          <span class="ps-go">Focus</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ps-card ps-card-list">
+                      <div class="ps-card-head">
+                        <b class="ps-card-title">Revision due</b>
+                        <span class="ps-mini-pill">3 to revisit</span>
+                      </div>
+                      <div class="ps-targets">
+                        <div class="ps-target">
+                          <span class="ps-target-ico"><svg class="ico" aria-hidden="true"><use href="#i-book" /></svg></span>
+                          <div class="ps-target-main"><b>Electrostatics</b><small>Physics · Done</small></div>
+                          <span class="ps-go">Revise</span>
+                        </div>
+                        <div class="ps-target">
+                          <span class="ps-target-ico"><svg class="ico" aria-hidden="true"><use href="#i-book" /></svg></span>
+                          <div class="ps-target-main"><b>Optics</b><small>Physics · Revised</small></div>
+                          <span class="ps-go">Mock</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Focus -->
+                  <div class="tpanel" role="tabpanel" id="panel-focus" aria-labelledby="tab-focus" tabindex="0" hidden>
+                    <div class="ps-top">
+                      <span class="ps-brand">
+                        <svg class="ps-logo" aria-hidden="true"><use href="#i-logo" /></svg>
+                        <span class="wordmark">Pull<span>Out</span></span>
+                      </span>
+                      <span class="ps-pill-soft">Focus</span>
+                    </div>
+                    <p class="ps-eyebrow">Study timer</p>
+                    <p class="ps-h1">Focus</p>
+
+                    <div class="tf-card">
+                      <div class="tf-ring">
+                        <svg viewBox="0 0 200 200" aria-hidden="true">
+                          <circle class="tf-track" cx="100" cy="100" r="84" />
+                          <circle class="tf-prog" cx="100" cy="100" r="84" data-f-prog />
+                        </svg>
+                        <div class="tf-center">
+                          <span class="tf-status" data-f-status>Ready</span>
+                          <span class="tf-time" data-f-time>25:00</span>
+                          <span class="tf-sub" data-f-sub>pick a length below</span>
+                        </div>
+                      </div>
+
+                      <div class="tf-tags" aria-hidden="true">
+                        <div class="tf-tag">
+                          <small>Chapter</small>
+                          <span><svg class="ico"><use href="#i-book" /></svg> Rotational Motion <em>Physics</em></span>
+                        </div>
+                        <div class="tf-goals">
+                          <span class="tf-goal">Learn</span>
+                          <span class="tf-goal is-on">Practice</span>
+                          <span class="tf-goal">Revise</span>
+                          <span class="tf-goal">Mock</span>
+                        </div>
+                      </div>
+
+                      <div class="tf-chips" role="group" aria-label="Session length">
+                        <button type="button" class="tf-chip" data-f-preset="15" aria-pressed="false">15 min</button>
+                        <button type="button" class="tf-chip is-on" data-f-preset="25" aria-pressed="true">25 min</button>
+                        <button type="button" class="tf-chip" data-f-preset="50" aria-pressed="false">50 min</button>
+                      </div>
+
+                      <div class="tf-actions">
+                        <button type="button" class="tf-btn tf-btn-primary" data-f-toggle>
+                          <svg class="ico" aria-hidden="true"><use href="#i-play" /></svg>
+                          <span data-f-toggle-label>Start focus</span>
+                        </button>
+                        <button type="button" class="tf-btn tf-btn-ghost" data-f-reset>
+                          <svg class="ico" aria-hidden="true"><use href="#i-reset" /></svg> Reset
+                        </button>
+                      </div>
+                      <p class="tf-note" data-f-note aria-live="polite">Live demo — it runs on a real deadline.</p>
+                    </div>
+                  </div>
+
+                  <!-- Exams -->
+                  <div class="tpanel" role="tabpanel" id="panel-exams" aria-labelledby="tab-exams" tabindex="0" hidden>
+                    <div class="ps-top">
+                      <span class="ps-brand">
+                        <svg class="ps-logo" aria-hidden="true"><use href="#i-logo" /></svg>
+                        <span class="wordmark">Pull<span>Out</span></span>
+                      </span>
+                      <span class="ps-pill-soft">3 exams</span>
+                    </div>
+                    <p class="ps-eyebrow">Countdowns</p>
+                    <p class="ps-h1">Exams</p>
+
+                    <div class="ps-exam">
+                      <div class="ps-exam-top">
+                        <b class="ps-exam-name2">JEE Main 2027</b>
+                        <span class="ps-exam-pill" data-compact="2027-01-24">23d 14h left</span>
+                      </div>
+                      <small class="ps-exam-meta">24 Jan 2027 · 3 subjects · 8 chapters</small>
+                      <div class="ps-ready" aria-label="Readiness 48 percent"><div class="ps-ready-bar"><i style="width: 48%"></i></div><b>48%</b></div>
+                      <div class="ps-exam-foot">
+                        <span class="ps-spend"><svg class="ico" aria-hidden="true"><use href="#i-wallet" /></svg> ₹27,350 spent</span>
+                        <span class="ps-link">Syllabus ›</span>
+                      </div>
+                    </div>
+
+                    <div class="ps-exam">
+                      <div class="ps-exam-top">
+                        <b class="ps-exam-name2">Board Exams 2027</b>
+                        <span class="ps-exam-pill is-custom" data-compact="2027-02-15">45d 14h left</span>
+                      </div>
+                      <small class="ps-exam-meta">15 Feb 2027 · 1 subject · 1 chapter</small>
+                      <div class="ps-ready" aria-label="Readiness 0 percent"><div class="ps-ready-bar"><i style="width: 4%"></i></div><b>0%</b></div>
+                      <div class="ps-exam-foot">
+                        <span class="ps-spend is-off">Add syllabus to raise it</span>
+                        <span class="ps-link">Syllabus ›</span>
+                      </div>
+                    </div>
+
+                    <div class="ps-exam">
+                      <div class="ps-exam-top">
+                        <b class="ps-exam-name2">End Semester Exams</b>
+                        <span class="ps-exam-pill" data-compact="2027-04-20">109d 14h left</span>
+                      </div>
+                      <small class="ps-exam-meta">20 Apr 2027 · no subjects yet</small>
+                      <div class="ps-ready"><div class="ps-ready-bar"><i style="width: 0%"></i></div><b>—</b></div>
+                      <div class="ps-exam-foot">
+                        <span class="ps-spend is-off"><svg class="ico" aria-hidden="true"><use href="#i-lock" /></svg> Expenses off</span>
+                        <span class="ps-link">Syllabus ›</span>
+                      </div>
+                    </div>
+
+                    <span class="ps-add-btn"><svg class="ico" aria-hidden="true"><use href="#i-plus" /></svg> Add exam</span>
+                  </div>
+
+                  <!-- Syllabus (exam detail) -->
+                  <div class="tpanel" role="tabpanel" id="panel-syllabus" aria-labelledby="tab-syllabus" tabindex="0" hidden>
+                    <div class="ps-top">
+                      <span class="ps-brand">
+                        <svg class="ps-logo" aria-hidden="true"><use href="#i-logo" /></svg>
+                        <span class="wordmark">Pull<span>Out</span></span>
+                      </span>
+                      <span class="ps-pill-soft">Syllabus</span>
+                    </div>
+                    <div class="ps-detail-head">
+                      <p class="ps-eyebrow">Countdown &amp; syllabus</p>
+                      <p class="ps-h1">JEE Main 2027</p>
+                      <p class="ps-detail-sub">24 Jan 2027 · 3 subjects · 8 chapters · 134 weight</p>
+                    </div>
+
+                    <div class="ps-card ps-card-hero ps-detail-ready">
+                      <span class="ps-ring" role="img" aria-label="Readiness 48 percent">
+                        <svg viewBox="0 0 44 44" aria-hidden="true">
+                          <circle cx="22" cy="22" r="18" class="fr-track" />
+                          <circle cx="22" cy="22" r="18" class="fr-prog" style="stroke-dasharray: 113.1; stroke-dashoffset: 58.8" />
+                        </svg>
+                        <b>48<small>%</small></b>
+                      </span>
+                      <div class="ps-detail-ready-txt">
+                        <b>Readiness · 48% ready</b>
+                        <span>2 of 8 chapters mastered. Tap a chapter to cycle: Not started → Learning → Done → Revised → Mock-tested.</span>
+                      </div>
+                    </div>
+
+                    <div class="ps-card ps-subjects">
+                      <div class="ps-card-head">
+                        <b class="ps-card-title">Subjects &amp; syllabus</b>
+                        <span class="ps-mini-pill">3 subjects</span>
+                      </div>
+
+                      <div class="ps-subject">
+                        <div class="ps-subject-head"><b>Physics</b><span>54%</span></div>
+                        <div class="ps-subject-bar"><i style="width: 54%"></i></div>
+                        <div class="ps-chapter"><b>Rotational Motion</b><small>20</small><span class="ps-status is-learning">Learning</span></div>
+                        <div class="ps-chapter"><b>Electrostatics</b><small>18</small><span class="ps-status is-done">Done</span></div>
+                      </div>
+
+                      <div class="ps-subject">
+                        <div class="ps-subject-head"><b>Chemistry</b><span>20%</span></div>
+                        <div class="ps-subject-bar"><i style="width: 20%"></i></div>
+                        <div class="ps-chapter"><b>Organic Basics</b><small>22</small><span class="ps-status is-learning">Learning</span></div>
+                      </div>
+
+                      <div class="ps-subject">
+                        <div class="ps-subject-head"><b>Mathematics</b><span>75%</span></div>
+                        <div class="ps-subject-bar"><i style="width: 75%"></i></div>
+                        <div class="ps-chapter"><b>Calculus</b><small>25</small><span class="ps-status is-done">Done</span></div>
+                      </div>
+                    </div>
+
+                    <div class="ps-card ps-expense">
+                      <div class="ps-card-head">
+                        <b class="ps-card-title">Exam expenses</b>
+                        <span class="ps-mini-pill is-on">On · optional</span>
+                      </div>
+                      <div class="ps-expense-total"><span>Total spent</span><b>₹27,350</b></div>
+                      <div class="ps-mini-tags">
+                        <span>Exam fee ₹1,000</span>
+                        <span>Books ₹2,350</span>
+                        <span>Coaching ₹24,000</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Settings -->
+                  <div class="tpanel" role="tabpanel" id="panel-settings" aria-labelledby="tab-settings" tabindex="0" hidden>
+                    <div class="ps-top">
+                      <span class="ps-brand">
+                        <svg class="ps-logo" aria-hidden="true"><use href="#i-logo" /></svg>
+                        <span class="wordmark">Pull<span>Out</span></span>
+                      </span>
+                      <span class="ps-pill-soft">Local</span>
+                    </div>
+                    <p class="ps-eyebrow">Your account</p>
+                    <p class="ps-h1">Settings</p>
+
+                    <div class="ps-card ps-track">
+                      <b class="ps-track-title">What are you preparing for?</b>
+                      <div class="ps-track-chips" aria-hidden="true">
+                        <span>School &amp; Boards</span>
+                        <span class="is-on">JEE</span>
+                        <span>NEET</span>
+                        <span>College semester</span>
+                        <span>Other / UPSC</span>
+                      </div>
+                      <p class="ps-track-note">Templates follow your track — editable any time.</p>
+                    </div>
+
+                    <div class="ps-card ps-profile">
+                      <b class="ps-card-title">Profile</b>
+                      <div class="ps-input">Aarav</div>
+                    </div>
+
+                    <div class="ps-card">
+                      <b class="ps-card-title">Your data</b>
+                      <p class="ps-p">Stored on this device. One JSON file holds your exams, syllabus, expenses, sessions and timer.</p>
+                      <div class="ps-chips" aria-hidden="true">
+                        <span>3 exams</span><span>9 chapters</span><span>4 sessions</span><span>330 min</span>
+                      </div>
+                      <div class="ps-quick" aria-hidden="true">
+                        <span class="ps-btn ps-btn-ghost"><svg class="ico"><use href="#i-download" /></svg> Export</span>
+                        <span class="ps-btn ps-btn-ghost"><svg class="ico"><use href="#i-upload" /></svg> Import</span>
+                      </div>
+                    </div>
+
+                    <div class="ps-card ps-about">
+                      <svg class="ps-logo" aria-hidden="true"><use href="#i-logo" /></svg>
+                      <div>
+                        <b class="wordmark">Pull<span>Out</span></b>
+                        <small>Version 0.2.0 · Focus, counted.</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="tour-note">Sample data — the countdown and the timer really run.</p>
+            </div>
+          </div>
+
+          <div class="steps-band" data-reveal>
+            <div class="step">
+              <span class="step-n">1</span>
+              <div><b>Add an exam and your syllabus</b><span>Pick a track, then type subjects and chapters — each with a weight.</span></div>
+            </div>
+            <div class="step">
+              <span class="step-n">2</span>
+              <div><b>See readiness and Today’s Top 3</b><span>A weighted score, three weakest-first chapters and what’s due for revision.</span></div>
+            </div>
+            <div class="step">
+              <span class="step-n">3</span>
+              <div><b>Focus on a chapter — it moves itself</b><span>Finish a session on a Not started chapter and it becomes Learning.</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Pricing ============ -->
+      <section class="section section-alt" id="pricing" aria-labelledby="pricing-title">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">Pricing</p>
+            <h2 class="section-title" id="pricing-title">Free to start. Yours to keep.</h2>
+            <p class="lede">
+              Everything in v0.2.0 — the countdown, the timer and the whole readiness loop — is free during early
+              access. Premium and AI study plans are planned for later phases; nothing is charged today.
+            </p>
+          </div>
+
+          <div class="price-grid">
+            <article class="price-card" data-reveal>
+              <div class="price-head">
+                <h3>Free</h3>
+                <span class="pill pill-emerald">Available now · v0.2.0</span>
+              </div>
+              <p class="price"><span class="price-num">₹0</span><span class="price-per">forever</span></p>
+              <p class="price-desc">The whole readiness loop, the countdown and the focus timer — no account needed.</p>
+              <ul class="price-list">
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg> Unlimited exams, subjects &amp; chapters</li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg> Weighted Readiness Score + Today’s Top 3</li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg> Revision due + 16-week study heatmap</li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg> Chapter-linked focus timer with goals</li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg> Optional per-exam expense tracker</li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg> One-file JSON export &amp; import</li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg> Works on phone and desktop web</li>
+              </ul>
+              <a class="btn btn-primary btn-block" href="http://localhost:5173/" data-app-link target="_blank" rel="noopener">
+                Open PullOut <svg class="ico" aria-hidden="true"><use href="#i-arrow-ur" /></svg>
+              </a>
+              <p class="price-note">Free during early access — no card, no account.</p>
+            </article>
+
+            <article class="price-card is-featured" data-reveal style="--d: 70ms">
+              <div class="price-head">
+                <h3>Lifetime Premium</h3>
+                <span class="pill">Planned · Phase 3</span>
+              </div>
+              <p class="price"><span class="price-num">₹99</span><span class="price-per">one-time · indicative</span></p>
+              <p class="price-desc">One payment, one account — Premium follows you to every device once accounts ship.</p>
+              <ul class="price-list">
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg> Everything in Free</li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg> One account, every device — Android, iOS &amp; web</li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg> <span>Encrypted cloud backup + version history <em>(Phase 2)</em></span></li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg> <span>PDF &amp; photo syllabus import, reminders, mock log <em>(Phase 2)</em></span></li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg> Entitlement verified server-side, cached offline</li>
+              </ul>
+              <a class="btn btn-primary btn-block" href="http://localhost:5173/" data-app-link target="_blank" rel="noopener">
+                Start free for now <svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+              <p class="price-note">Not on sale yet — payments arrive with accounts in Phase 3.</p>
+            </article>
+
+            <article class="price-card" data-reveal style="--d: 140ms">
+              <div class="price-head">
+                <h3>AI Study Plans</h3>
+                <span class="pill">Planned · Phase 3</span>
+              </div>
+              <p class="price"><span class="price-num price-word">Add-on</span><span class="price-per">separate subscription</span></p>
+              <p class="price-desc">A generated study plan for every exam — never bundled silently into Premium.</p>
+              <ul class="price-list">
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg> AI-generated plan built from readiness and available hours</li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg> Clearly separated from Lifetime Premium</li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg> Billed on its own, labelled at checkout</li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg> Same account, same devices</li>
+              </ul>
+              <a class="btn btn-ghost btn-block" href="http://localhost:5173/" data-app-link target="_blank" rel="noopener">
+                Start free for now <svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+              <p class="price-note">Planned after accounts ship in Phase 3.</p>
+            </article>
+          </div>
+
+          <p class="footnote" data-reveal>
+            Indicative pricing: ₹99 Lifetime Premium follows the original app’s price and is not yet on sale. Today’s app
+            is free, stores everything in your browser, and includes JSON export and import.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ FAQ ============ -->
+      <section class="section" id="faq" aria-labelledby="faq-title">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">Questions</p>
+            <h2 class="section-title" id="faq-title">Answers, before you ask.</h2>
+          </div>
+
+          <div class="faq-list" data-reveal>
+            <details name="faq" open>
+              <summary>Is PullOut available now?<span class="faq-icon" aria-hidden="true"></span></summary>
+              <div class="faq-a">
+                <p>
+                  Yes — as a free early-access web app (v0.2.0). It includes three-step onboarding with student tracks,
+                  custom exams and templates, a manual syllabus with a weighted Readiness Score, Today’s Top 3, revision
+                  due, chapter-linked focus sessions, optional per-exam expense tracking, the 16-week heatmap, and full
+                  JSON export and import. Accounts, cloud backup, payments, PDF/photo import and reminders are planned
+                  for later phases.
+                </p>
+              </div>
+            </details>
+            <details name="faq">
+              <summary>How is the Readiness Score calculated?<span class="faq-icon" aria-hidden="true"></span></summary>
+              <div class="faq-a">
+                <p>
+                  Every chapter has a weight from 1 to 100 (default 10) and a status: Not started (0%), Learning (35%),
+                  Done (75%), Revised (95%) or Mock-tested (100%). Readiness is the average of chapter weight × status
+                  factor, divided by total weight — shown for each subject and for the whole exam. A chapter counts as
+                  “mastered” once it is Revised or Mock-tested. With no chapters yet, there’s no score to show.
+                </p>
+              </div>
+            </details>
+            <details name="faq">
+              <summary>What happens if I close the app in the middle of a session?<span class="faq-icon" aria-hidden="true"></span></summary>
+              <div class="faq-a">
+                <p>
+                  Nothing bad. The timer is computed from a real deadline, so it keeps counting while the tab is closed or
+                  the phone is locked, and it remembers its exam, subject, chapter and goal tags. If the deadline passed
+                  while you were away, the session is logged automatically the moment you reopen the app and its chapter
+                  moves from Not started to Learning; if not, the countdown picks up exactly where it should be.
+                </p>
+              </div>
+            </details>
+            <details name="faq">
+              <summary>Can I add my own exams, not just presets?<span class="faq-icon" aria-hidden="true"></span></summary>
+              <div class="faq-a">
+                <p>
+                  Yes. Start from JEE Main 2027, NEET UG 2027, UPSC Prelims 2027, Board Exams 2027 or End Semester Exams —
+                  or enter any name and date you like. The track you pick (School &amp; Boards, JEE, NEET, College
+                  semester or Other / UPSC) decides which templates come first. Every exam is listed in one place, sorted
+                  by what’s coming next, and can hold its own subjects, chapters and expenses.
+                </p>
+              </div>
+            </details>
+            <details name="faq">
+              <summary>Are my expenses private?<span class="faq-icon" aria-hidden="true"></span></summary>
+              <div class="faq-a">
+                <p>
+                  Yes. Expense tracking is optional and off by default for every exam. When it’s on, you can log exam
+                  fees, books, coaching and materials in ₹; hide it with one tap and the data stays put until you show it
+                  again. Expenses are stored only in this browser and never appear on Home.
+                </p>
+              </div>
+            </details>
+            <details name="faq">
+              <summary>Will Premium unlock on every device?<span class="faq-icon" aria-hidden="true"></span></summary>
+              <div class="faq-a">
+                <p>
+                  That’s the plan for Phase 3: one account, one entitlement, verified server-side and cached for offline
+                  use. A purchase made on Android will unlock the web, iOS and desktop web versions. If a device can’t
+                  verify the purchase, it will tell you what happened — it won’t silently drop you back to the free
+                  version. Payments are not live yet; PullOut is free during early access.
+                </p>
+              </div>
+            </details>
+            <details name="faq">
+              <summary>Where is my data stored?<span class="faq-icon" aria-hidden="true"></span></summary>
+              <div class="faq-a">
+                <p>
+                  Everything — exams, syllabus, expenses, sessions, profile and the running timer — stays in this
+                  browser’s local storage and never leaves your device unless you export it. One JSON file backs
+                  everything up and imports into any other browser or device; backups from v1 migrate automatically.
+                  Encrypted cloud backup and version history are planned for Phase 2.
+                </p>
+              </div>
+            </details>
+            <details name="faq">
+              <summary>Does the timer drain my battery?<span class="faq-icon" aria-hidden="true"></span></summary>
+              <div class="faq-a">
+                <p>
+                  No. PullOut doesn’t hold a wake lock, keep the screen awake or poll in the background. It simply stores
+                  the deadline and works out the remaining time when you look at it again.
+                </p>
+              </div>
+            </details>
+            <details name="faq">
+              <summary>Does it work on small phones?<span class="faq-icon" aria-hidden="true"></span></summary>
+              <div class="faq-a">
+                <p>
+                  Yes. The layout is mobile-first with safe-area insets and large touch targets, and is checked at 320px,
+                  360px, 390px, 768px and 1280px wide so every primary button stays within reach. On short phones the
+                  Focus screen compacts itself so <em>Start focus</em> clears the bottom nav.
+                </p>
+              </div>
+            </details>
+            <details name="faq">
+              <summary>What’s planned next?<span class="faq-icon" aria-hidden="true"></span></summary>
+              <div class="faq-a">
+                <p>
+                  <strong>Phase 2:</strong> PDF and photo syllabus import (OCR), exam and revision reminders, a mock-test
+                  log with score trends, a PYQ checklist per chapter, shareable progress cards, home-screen widgets,
+                  cloud backup with multi-device sync, and CSV export. <strong>Phase 3:</strong> AI study plans built
+                  from readiness and available hours, adaptive daily targets, predicted score bands, shared syllabus
+                  packs, and cross-device Premium with AI as a separate add-on. None of these are live yet.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Final CTA ============ -->
+      <section class="cta-section" aria-labelledby="cta-title">
+        <div class="container">
+          <div class="cta-card" data-reveal>
+            <svg class="cta-mark" aria-hidden="true"><use href="#i-logo" /></svg>
+            <h2 id="cta-title">Know how ready you are.</h2>
+            <p>
+              Start with one exam. Type in your syllabus, see your Readiness Score and Today’s Top 3 — then let PullOut
+              count every second down to the date while you focus on the chapter that matters.
+            </p>
+            <div class="cta-actions">
+              <a class="btn btn-primary btn-lg" href="http://localhost:5173/" data-app-link target="_blank" rel="noopener">
+                Open PullOut <svg class="ico" aria-hidden="true"><use href="#i-arrow-ur" /></svg>
+              </a>
+              <a class="btn btn-ghost btn-lg" href="#readiness">
+                See the readiness loop <svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+            </div>
+            <p class="cta-small">Free in early access · No account needed · Your data stays on your device</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ Footer ============ -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="PullOut — back to top">
+            <svg class="brand-mark" aria-hidden="true"><use href="#i-logo" /></svg>
+            <span class="wordmark">Pull<span>Out</span></span>
+          </a>
+          <p>
+            A study planner rebuilt from the reviews of Exam Countdown &amp; Study Planner. Countdowns you can trust, a
+            Readiness Score tied to your syllabus, a timer that keeps counting, and data that stays yours.
+          </p>
+        </div>
+        <nav class="footer-col" aria-label="Explore">
+          <h4>Explore</h4>
+          <a href="#readiness">The readiness loop</a>
+          <a href="#why">Why PullOut</a>
+          <a href="#features">Features</a>
+          <a href="#app">Inside the app</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <div class="footer-col">
+          <h4>The app</h4>
+          <a href="http://localhost:5173/" data-app-link target="_blank" rel="noopener">Open PullOut ↗</a>
+          <a href="#app">Try the timer</a>
+          <a href="#faq">Data &amp; backup</a>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>© 2026 PullOut. Focus, counted.</span>
+        <span>Obsidian &amp; emerald · Made for students who count every second.</span>
+      </div>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
