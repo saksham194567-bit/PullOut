@@ -1,0 +1,7 @@
+project_id = "pullout-college"
+
+[functions.parse-timetable]
+verify_jwt = false
+
+[functions.notify-publish]
+verify_jwt = false
