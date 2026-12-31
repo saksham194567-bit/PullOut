@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="PullOut app icon">
+  <rect width="128" height="128" rx="30" fill="#10B981"/>
+  <g fill="none" stroke="#0B0B0F" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M53 48H41.5A14 14 0 0 0 27.5 62V89.5A14 14 0 0 0 41.5 103.5H71.5A14 14 0 0 0 85.5 89.5V70"/>
+    <path d="M48 79L102 25"/>
+    <path d="M79 25H102V48"/>
+  </g>
+</svg>
