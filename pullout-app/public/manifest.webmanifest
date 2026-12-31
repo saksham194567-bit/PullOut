@@ -2,11 +2,11 @@
   "name": "PullOut — Focus, counted.",
   "short_name": "PullOut",
   "description": "Exam countdowns and a focus timer that actually keeps counting.",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#0B0B0F",
   "theme_color": "#0B0B0F",
   "icons": [
-    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
 }
