@@ -74,11 +74,15 @@ export function BadgeShelf({
             </span>
             <div className="ws-badge-copy">
               <b>{badge.name}</b>
-              <span>{isEarned ? badge.description : badge.criteria}</span>
-              {isEarned && award && (
+              <span>{badge.description}</span>
+              <small className="ws-badge-criteria">Criteria: {badge.criteria}</small>
+              {isEarned && award ? (
                 <small>
-                  {badge.kind === "admin" ? "Recognised" : "Earned"} {formatShortDate(award.awarded_at.slice(0, 10))}
+                  {badge.kind === "admin" ? "Awarded by HOD/Dean" : "Auto-earned"} ·{" "}
+                  {formatShortDate(award.awarded_at.slice(0, 10))}
                 </small>
+              ) : (
+                <small>Not earned yet</small>
               )}
             </div>
             {adminView && badge.kind === "admin" && (
