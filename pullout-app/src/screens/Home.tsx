@@ -12,6 +12,7 @@ import {
 import { GOAL_LABELS, STATUS_META, examReadiness, examStats, revisionDue, topTargets } from "../lib/syllabus";
 import { Ring } from "../components/Ring";
 import { Heatmap } from "../components/Heatmap";
+import { AchievementsPanel } from "../components/AchievementsPanel";
 import {
   IconArrowUpRight,
   IconBook,
@@ -172,6 +173,8 @@ export function HomeScreen({ state, now, go, openAddExam, openFocusFor }: Props)
           </button>
         </section>
       )}
+
+      <AchievementsPanel state={state} now={now} />
 
       {/* Today's top 3 targets */}
       <section className="card" aria-labelledby="targets-title">
