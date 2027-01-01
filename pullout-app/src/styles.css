@@ -3985,6 +3985,27 @@ select.input {
   margin-bottom: 0;
 }
 
+/* Personal achievements card (outside College) */
+.achievements-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ach-level-row {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface-2);
+}
+
+.ach-level-hint {
+  margin: 2px 0 0;
+}
+
 /* Orange streak + focus dashboard */
 .ws-orange-dashboard {
   display: flex;
