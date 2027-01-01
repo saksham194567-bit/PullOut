@@ -161,8 +161,7 @@ export function DepartmentAdmin({ user, membership, workspace, toast }: Props) {
           key="students"
           workspaceIds={[ws.id]}
           title={`${ws.name} student cards`}
-          subtitle="Approved students only. Tap a smart card to see their profile, badges and recognition."
-          toast={toast}
+          subtitle="Approved students only. Tap a smart card to see their certifications, projects and profile details."
         />
       )}
       {tab === "roadmaps" && <RoadmapsAdmin key="rm" workspace={ws} user={user} toast={toast} />}
