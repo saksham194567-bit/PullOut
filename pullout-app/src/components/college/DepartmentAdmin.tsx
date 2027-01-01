@@ -128,7 +128,7 @@ export function DepartmentAdmin({ user, membership, workspace, toast }: Props) {
           </p>
         )}
         <p className="field-hint">
-          Students sign in with Google, enter this code, then wait for your approval in the Members tab.
+          Students sign in with email, enter this code, then wait for your approval in the Members tab.
         </p>
       </section>
 
@@ -161,7 +161,8 @@ export function DepartmentAdmin({ user, membership, workspace, toast }: Props) {
           key="students"
           workspaceIds={[ws.id]}
           title={`${ws.name} student cards`}
-          subtitle="Approved students only. Click a card to see SGPA, skills, projects and certifications."
+          subtitle="Approved students only. Tap a smart card to see their profile, badges and recognition."
+          toast={toast}
         />
       )}
       {tab === "roadmaps" && <RoadmapsAdmin key="rm" workspace={ws} user={user} toast={toast} />}
