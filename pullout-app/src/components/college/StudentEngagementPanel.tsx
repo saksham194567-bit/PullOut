@@ -8,6 +8,8 @@ import {
   type StudentRecord,
   type StudentStreak,
 } from "../../lib/cloud";
+import { loadState } from "../../lib/store";
+import { minutesToday, streakDays } from "../../lib/time";
 import { BadgeShelf, CompletenessRing } from "./EngagementUI";
 
 type Props = {
@@ -78,6 +80,14 @@ export function StudentEngagementPanel({ userId, doneItems, refreshKey = 0 }: Pr
 
   const eng = getStudentEngagement(record, doneItems);
   const earnedBadges = Object.values(earned);
+  const localState = loadState();
+  const focusSessions = localState.sessions;
+  const focusToday = minutesToday(focusSessions);
+  const focusDayStreak = streakDays(focusSessions);
+  const totalFocusMinutes = focusSessions.reduce((sum, session) => sum + session.minutes, 0);
+  const totalFocusHours = (totalFocusMinutes / 60).toFixed(1);
+  const focusGoalPct = Math.min(100, Math.round((focusToday / 60) * 100));
+  const activityStreak = streak?.current_streak ?? 0;
 
   return (
     <section className="card ws-profile-momentum">
@@ -89,11 +99,66 @@ export function StudentEngagementPanel({ userId, doneItems, refreshKey = 0 }: Pr
             also award recognition badges.
           </p>
         </div>
-        {streak && streak.current_streak > 0 && (
+        {activityStreak > 0 && (
           <span className="pill ws-streak-pill">
-            🔥 {streak.current_streak} day streak
+            🔥 {activityStreak} day streak
           </span>
         )}
+      </div>
+
+      <div className="ws-orange-dashboard">
+        <div className="ws-orange-head">
+          <div>
+            <p className="eyebrow ws-orange-eyebrow">Streak &amp; focus dashboard</p>
+            <h4>Keep the fire alive</h4>
+          </div>
+          <span className="pill ws-streak-pill">🔥 {activityStreak} day streak</span>
+        </div>
+
+        <div className="ws-orange-stats">
+          <div className="ws-orange-stat">
+            <span>Activity streak</span>
+            <b>{activityStreak}d</b>
+            <small>Longest {streak?.longest_streak ?? 0}d</small>
+          </div>
+          <div className="ws-orange-stat">
+            <span>Focus streak</span>
+            <b>{focusDayStreak}d</b>
+            <small>Local timer</small>
+          </div>
+          <div className="ws-orange-stat">
+            <span>Focus today</span>
+            <b>{focusToday} min</b>
+            <small>Goal 60 min</small>
+          </div>
+          <div className="ws-orange-stat">
+            <span>Focus hours</span>
+            <b>{totalFocusHours} h</b>
+            <small>{focusSessions.length} sessions</small>
+          </div>
+        </div>
+
+        <div className="ws-orange-progress-row">
+          <div className="ws-orange-progress-label">
+            <span>Today&apos;s 1-hour focus goal</span>
+            <span>{Math.min(focusToday, 60)} / 60 min</span>
+          </div>
+          <div className="bar ws-progressbar ws-orange-bar" aria-hidden="true">
+            <span style={{ width: `${focusGoalPct}%` }} />
+          </div>
+          {focusToday >= 60 && <small className="ws-orange-met">Daily focus goal met — nice work.</small>}
+        </div>
+
+        <ul className="ws-orange-criteria">
+          <li>
+            <b>Streak criteria:</b> save your card, update skills/projects/certifications, or move a roadmap item to
+            Learning/Done on consecutive days (IST). Same-day actions count once.
+          </li>
+          <li>
+            <b>Focus criteria:</b> log 60 minutes on your personal PullOut timer today. Focus hours stay on this
+            device and are not uploaded to the college workspace.
+          </li>
+        </ul>
       </div>
 
       <div className="ws-momentum-grid">
