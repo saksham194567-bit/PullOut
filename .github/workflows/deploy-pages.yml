@@ -36,6 +36,10 @@ jobs:
 
       - name: Build the app (served at /app/)
         working-directory: pullout-app
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+          VITE_VAPID_PUBLIC_KEY: ${{ vars.VITE_VAPID_PUBLIC_KEY }}
         run: |
           npm ci
           npx vite build --base=/PullOut/app/
