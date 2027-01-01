@@ -27,11 +27,12 @@ export function CloudSetupCard() {
             Deploy the two Edge Functions: <code>parse-timetable</code> and <code>notify-publish</code>.
           </li>
           <li>
-            Enable Google under Authentication → Providers, and add this site URL to Redirect URLs.
+            Enable Email under Authentication → Providers, and add this site URL to Redirect URLs.
           </li>
           <li>
             Copy <code>pullout-app/.env.example</code> to <code>.env</code> and fill in the project URL, anon key and
-            VAPID public key. Restart the dev server.
+            VAPID public key. Restart the dev server. For GitHub Pages, add the same three names as repository Actions
+            variables.
           </li>
         </ol>
         <p className="field-hint">
