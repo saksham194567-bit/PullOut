@@ -1,14 +1,9 @@
 import { useEffect } from "react";
-import { formatShortDate, type Badge } from "../../lib/cloud";
-import { BadgeShelf, CompletenessRing } from "./EngagementUI";
+import { formatShortDate } from "../../lib/cloud";
 import type { StudentCardRow } from "./StudentCards";
 
 type Props = {
   row: StudentCardRow;
-  badges: Badge[];
-  busyBadge: string | null;
-  onAward: (code: string) => void;
-  onRevoke: (code: string) => void;
   onClose: () => void;
   toast?: (msg: string) => void;
 };
@@ -19,14 +14,10 @@ function initials(name: string, email: string): string {
   return (parts[0]?.[0] ?? "S").toUpperCase() + (parts[1]?.[0] ?? "").toUpperCase();
 }
 
-export function StudentProfileSheet({ row, badges, busyBadge, onAward, onRevoke, onClose, toast }: Props) {
+export function StudentProfileSheet({ row, onClose, toast }: Props) {
   const rec = row.record;
   const profile = row.profile;
   const name = profile.full_name || profile.email || "Student";
-  const eng = row.engagement;
-  const streak = row.streak;
-  const earnedMap: Record<string, (typeof row.badges)[number]> = {};
-  for (const b of row.badges) earnedMap[b.badge_code] = b;
   const roadmapPct = row.totalItems > 0 ? Math.round((row.doneItems / row.totalItems) * 100) : 0;
 
   useEffect(() => {
@@ -85,29 +76,6 @@ export function StudentProfileSheet({ row, badges, busyBadge, onAward, onRevoke,
         </header>
 
         <div className="ws-sheet-body">
-          <section className="ws-sheet-engagement" aria-label="Engagement summary">
-            <CompletenessRing pct={eng.completeness} size={64} />
-            <div className="ws-sheet-engagement-main">
-              <div className="ws-smart-pills">
-                <span className="pill pill-emerald">
-                  Lv {eng.level} · {eng.levelName}
-                </span>
-                <span className="pill">XP {eng.xp}</span>
-                {streak && streak.current_streak > 0 && (
-                  <span className="pill ws-streak-pill">🔥 {streak.current_streak} day streak</span>
-                )}
-              </div>
-              <div className="bar ws-progressbar ws-smart-xpbar" aria-hidden="true">
-                <span style={{ width: `${eng.levelProgress}%` }} />
-              </div>
-              <p className="field-hint">
-                {eng.missing.length === 0
-                  ? "Profile complete — great work."
-                  : `Still missing: ${eng.missing.slice(0, 4).join(", ")}${eng.missing.length > 4 ? "…" : ""}`}
-              </p>
-            </div>
-          </section>
-
           <div className="ws-sheet-actions">
             {profile.email && (
               <button type="button" className="btn btn-ghost btn-sm" onClick={copyEmail}>
@@ -120,25 +88,6 @@ export function StudentProfileSheet({ row, badges, busyBadge, onAward, onRevoke,
               </a>
             )}
           </div>
-
-          <section className="ws-sheet-section">
-            <div className="ws-section-head">
-              <div>
-                <h3>Badge shelf</h3>
-                <p className="muted small">
-                  {row.badges.length} earned. Recognition badges can be awarded by the HOD or Dean.
-                </p>
-              </div>
-            </div>
-            <BadgeShelf
-              badges={badges}
-              earned={earnedMap}
-              adminView
-              busyCode={busyBadge}
-              onAward={onAward}
-              onRevoke={onRevoke}
-            />
-          </section>
 
           {!rec ? (
             <section className="ws-sheet-section">
