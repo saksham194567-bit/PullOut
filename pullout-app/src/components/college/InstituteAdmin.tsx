@@ -198,8 +198,7 @@ export function InstituteAdmin({ user, workspace, departments, onRefresh, toast 
         <StudentCards
           workspaceIds={deptIds}
           title="All student cards"
-          subtitle={`Students across every department under ${workspace.name}. Tap a smart card to open the profile and award recognition.`}
-          toast={toast}
+          subtitle={`Students across every department under ${workspace.name}. Tap a smart card to open their profile details.`}
         />
       )}
     </div>
