@@ -26,7 +26,7 @@ An exam countdown and focus timer that also tells you what to study next.</p>
 
 PullOut is a **local-first study planner for every kind of student** — School & Boards, JEE, NEET, college semesters, and Other / UPSC. It counts down to your exams, runs a deadline-based focus timer, and turns your syllabus into a **Readiness Score** so you always know which chapter to open next.
 
-It also includes an optional **College workspace** tab: institutes → departments, join-by-code students, Dean/HOD admins, exam timetables pushed manually or from a PDF, phone notifications, skill roadmaps, and admin-visible student skill cards. It is completely separate from your personal local-first data and only turns on after you connect a Supabase project.
+It also includes an optional **College workspace** tab: institutes → departments, join-by-code students, Dean/HOD admins, exam timetables pushed manually or from a PDF, phone notifications, skill roadmaps, and **smart student cards** with XP, levels, streaks, badges and HOD/Dean recognition. It is completely separate from your personal local-first data and only turns on after you connect a Supabase project.
 
 It rebuilds the parts students loved in *Exam Countdown & Study Planner* (4.6★, 100K+ downloads) — streaks, countdowns, focus sessions — and fixes what they didn't: timers that stop, setup screens that trap you, purchases that never activate, and data that vanishes.
 
@@ -117,12 +117,13 @@ Type-check with `npx tsc --noEmit`.
 The **College** tab is disconnected from personal exam data. Without the env vars below it shows a setup checklist and the rest of PullOut still works offline. With Supabase configured it adds:
 
 - **Institute → Department workspaces.** The Dean (`institute_admin`) creates the institute; a whitelisted HOD (`department_admin`) creates a department such as CSE and gets a 6-character join code.
-- **Students join with email magic link or Google, plus a join code**, and wait for HOD approval. Only approved students see the department workspace. Email sign-in works immediately with Supabase's email provider; configure custom SMTP for full-class volume and cross-device code sign-in.
+- **Students join with email magic link / code, plus a join code**, and wait for HOD approval. Only approved students see the department workspace. Email sign-in works immediately with Supabase's email provider; configure custom SMTP for full-class volume and cross-device code sign-in. Google OAuth is optional and disabled in the current setup.
 - **Exam timetables.** HODs add rows manually or upload the official PDF. Text PDFs are parsed automatically (`unpdf`); scanned PDFs use OCR.space when `OCR_API_KEY` is set, otherwise the admin is asked to type the rows. Everything is saved as a draft and only becomes visible after **Publish & notify students**.
 - **Phone + in-app notifications.** Publishing writes notifications for every approved student and sends Web Push to subscribed devices (service worker + VAPID). Students enable alerts from the workspace header and add PullOut to their Home Screen on iOS.
 - **Skill roadmaps.** Admins publish roadmaps (`Title | Resource URL | Description` per line); students cycle items through To start → Learning → Done, and admins see completion on each student card.
 - **Announcements** for notices that are not timetables.
 - **Student cards.** Each student fills SGPA by semester, CGPA, skills (1–5), projects and certifications. Only that student and approved admins of their department (and the Dean of the parent institute) can read them. Students can tap **+ Add exam** on a published paper to copy it into their personal local PullOut exams.
+- **Smart student cards & engagement.** Approved students get a completeness ring, XP/levels (Spark → Maker → Builder → Achiever → Trailblazer), 13 auto and recognition badges, and a daily meaningful-action streak. HOD/Dean see a searchable/sortable smart card grid and tap a card to open the profile sheet, where they can award or remove recognition badges (`HOD Pick`, `Dean's List`, `Top Project`, `Class Contributor`, `Interview Ready`). Auto badges and streak milestones create in-app notifications. XP, completeness, streak and badge state live in the `student_engagement` migration; badge awards are server-side RPCs and clients cannot insert points or badges directly.
 
 #### One-time backend setup
 
@@ -138,11 +139,7 @@ The **College** tab is disconnected from personal exam data. Without the env var
 
    The migration seeds the admin whitelist with the Dean (`saksham194567@gmail.com`) and HOD (`saksham.singhsk.cs26@ggits.net`). To change them later, edit `public.admin_whitelist` in the SQL editor (or update the seed in the migration).
 
-3. **Enable Google sign-in.** In Google Cloud Console create an OAuth **Web** client with:
-   - Authorized JavaScript origin: `http://localhost:5173` (plus your production origin)
-   - Authorized redirect URI: `https://<your-project-ref>.supabase.co/auth/v1/callback`
-
-   Then in Supabase **Authentication → Providers → Google**, paste the Client ID and Secret. Under **Authentication → URL Configuration**, set the Site URL to your app URL and add redirect URLs for `http://localhost:5173/**` and your production app URL (including `/**`), e.g. `https://<you>.github.io/PullOut/app/**`.
+3. **Configure email sign-in.** In Supabase **Authentication → Providers → Email**, keep Email enabled and **disable Google** (Google OAuth is not used in the current setup). Under **Authentication → URL Configuration**, set the Site URL to your app URL and add redirect URLs for `http://localhost:5173/**` and your production app URL (including `/**`), e.g. `https://<you>.github.io/PullOut/app/**`. For full-class volume and cross-device code sign-in, configure custom SMTP under **Authentication → SMTP Settings** and include `{{ .Token }}` in the Magic Link email template.
 
 4. **Generate Web Push keys** (VAPID):
 
@@ -180,9 +177,9 @@ The **College** tab is disconnected from personal exam data. Without the env var
    Restart `npm run dev` (or rebuild for production). Never put the Supabase service-role key or VAPID private key in the frontend env file.
 
 8. **First run.** Open **College**:
-   - Dean signs in with Google → creates the institute workspace.
-   - HOD signs in with Google → creates the department (e.g. CSE) and shares the join code.
-   - Students sign in with Google → enter the code → HOD approves them under **Members**.
+   - Dean signs in with email → creates the institute workspace.
+   - HOD signs in with email → creates the department (e.g. CSE) and shares the join code.
+   - Students sign in with email → enter the code → HOD approves them under **Members**.
    - HOD creates a timetable (upload PDF or add rows), reviews the draft, and publishes. Students get an in-app alert and a phone push if they enabled alerts.
 
 > **Deploying the app:** env vars are baked in at build time. Build with the `.env` values present (or set `VITE_*` repository variables/secret in CI). Push notifications require HTTPS (or `localhost`) and, on iPhone/iPad, the app added to the Home Screen (iOS 16.4+). The service worker intentionally never caches app files, so updates are never stale.
@@ -218,7 +215,7 @@ Focus minutes and streak share Home's top card with readiness, so the score is a
 - **Personal PullOut data** — exams, syllabus, expenses, sessions, profile and the running timer — lives in `localStorage` under **`pullout.state.v2`** (schema `version: 2`).
 - Legacy `pullout.state.v1` data and v1 backup files are migrated automatically on load or import.
 - **Settings → Export** writes a single JSON backup; **Import** restores it on any browser or device.
-- **College workspace (optional).** Nothing leaves the device unless you connect a Supabase project and sign in from the **College** tab. When enabled, only workspace data is stored in your Supabase project: your Google email and name, workspace membership/approval status, timetables (and uploaded timetable PDFs in a private bucket), announcements, roadmaps and progress, student card details, and push subscription endpoints. Row-Level Security limits each student's data to themselves and their department admins (plus the parent institute's Dean); pending members see nothing. Personal exams, syllabus, expenses and focus sessions are never uploaded — copying a timetable paper with **+ Add exam** creates a local copy only.
+- **College workspace (optional).** Nothing leaves the device unless you connect a Supabase project and sign in from the **College** tab. When enabled, only workspace data is stored in your Supabase project: your sign-in email and name, workspace membership/approval status, timetables (and uploaded timetable PDFs in a private bucket), announcements, roadmaps and progress, student card details, engagement data (streaks, earned badges, admin recognition), and push subscription endpoints. Row-Level Security limits each student's data to themselves and their department admins (plus the parent institute's Dean); pending members see nothing. Personal exams, syllabus, expenses and focus sessions are never uploaded — copying a timetable paper with **+ Add exam** creates a local copy only.
 - Without Supabase env vars, the app makes no network requests (the showcase page loads Poppins and Inter from Google Fonts).
 
 ## Tech stack
@@ -231,6 +228,7 @@ Focus minutes and streak share Home's top card with readiness, so the score is a
 
 - [`docs/PullOut_PRD.md`](./docs/PullOut_PRD.md) — product requirements: review → fix traceability (F1–F8), Phase 1 differentiation (D1–D7), acceptance checklist, roadmap and non-functional requirements.
 - [`web/README.md`](./web/README.md) — showcase site sections, live vs planned content rules and how to link it to an app URL.
+- Obsidian (local vault): `PullOut/Smart Student Cards & Engagement.md` — full engagement/smart-card implementation, schema, XP/level rules, badge catalog and verification notes.
 
 ## Status
 
