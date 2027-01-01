@@ -3871,6 +3871,10 @@ select.input {
   font-size: 11px;
 }
 
+.ws-badge-copy .ws-badge-criteria {
+  color: var(--text-2);
+}
+
 .ws-badge-action {
   flex: none;
 }
