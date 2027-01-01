@@ -25,6 +25,7 @@ import {
 } from "../../lib/push";
 import { IconArrowUpRight, IconCheck, IconRefresh } from "../Icons";
 import { ProfileEditor } from "./ProfileEditor";
+import { StudentEngagementPanel } from "./StudentEngagementPanel";
 
 type Props = {
   user: User;
@@ -41,6 +42,7 @@ export function StudentWorkspace({ user, membership, workspace, addExam, toast }
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [reloadKey, setReloadKey] = useState(0);
+  const [profileRefreshKey, setProfileRefreshKey] = useState(0);
   const [now, setNow] = useState(Date.now());
 
   const [batches, setBatches] = useState<TimetableBatch[]>([]);
@@ -249,6 +251,11 @@ export function StudentWorkspace({ user, membership, workspace, addExam, toast }
     for (const p of progress) map.set(p.item_id, p.status);
     return map;
   }, [progress]);
+
+  const doneItems = useMemo(() => {
+    const itemIds = new Set(items.map((item) => item.id));
+    return progress.filter((p) => p.status === "done" && itemIds.has(p.item_id)).length;
+  }, [items, progress]);
 
   return (
     <div className="screen ws-screen">
@@ -517,11 +524,15 @@ export function StudentWorkspace({ user, membership, workspace, addExam, toast }
       )}
 
       {tab === "card" && (
-        <ProfileEditor
-          userId={user.id}
-          defaults={{ branch: membership.branch, semester: membership.semester, roll_no: membership.roll_no }}
-          toast={toast}
-        />
+        <>
+          <StudentEngagementPanel userId={user.id} doneItems={doneItems} refreshKey={profileRefreshKey} />
+          <ProfileEditor
+            userId={user.id}
+            defaults={{ branch: membership.branch, semester: membership.semester, roll_no: membership.roll_no }}
+            toast={toast}
+            onSaved={() => setProfileRefreshKey((k) => k + 1)}
+          />
+        </>
       )}
     </div>
   );
