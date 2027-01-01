@@ -174,7 +174,7 @@ The **College** tab is disconnected from personal exam data. Without the env var
    VITE_VAPID_PUBLIC_KEY=<vapid-public-key>
    ```
 
-   Restart `npm run dev` (or rebuild for production). Never put the Supabase service-role key or VAPID private key in the frontend env file.
+   Restart `npm run dev` (or rebuild for production). Never put the Supabase service-role key or VAPID private key in the frontend env file. For the GitHub Pages workflow, add the same three names (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_VAPID_PUBLIC_KEY`) as repository **Actions variables** under **Settings → Secrets and variables → Actions → Variables**; the deploy workflow injects them at build time.
 
 8. **First run.** Open **College**:
    - Dean signs in with email → creates the institute workspace.
