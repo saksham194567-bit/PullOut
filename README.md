@@ -26,7 +26,7 @@ An exam countdown and focus timer that also tells you what to study next.</p>
 
 PullOut is a **local-first study planner for every kind of student** — School & Boards, JEE, NEET, college semesters, and Other / UPSC. It counts down to your exams, runs a deadline-based focus timer, and turns your syllabus into a **Readiness Score** so you always know which chapter to open next.
 
-It also includes an optional **College workspace** tab: institutes → departments, join-by-code students, Dean/HOD admins, exam timetables pushed manually or from a PDF, phone notifications, skill roadmaps, and **smart student cards** with XP, levels, streaks, badges and HOD/Dean recognition. It is completely separate from your personal local-first data and only turns on after you connect a Supabase project.
+It also includes an optional **College workspace** tab: institutes → departments, join-by-code students, Dean/HOD admins, exam timetables pushed manually or from a PDF, phone notifications, skill roadmaps, shared announcements and **smart student cards** (academic profile, skills, projects and certifications). Personal streaks, focus hours, XP, levels and badges live outside College on the personal Home dashboard. The College workspace is completely separate from your personal local-first data and only turns on after you connect a Supabase project.
 
 It rebuilds the parts students loved in *Exam Countdown & Study Planner* (4.6★, 100K+ downloads) — streaks, countdowns, focus sessions — and fixes what they didn't: timers that stop, setup screens that trap you, purchases that never activate, and data that vanishes.
 
@@ -46,7 +46,7 @@ It rebuilds the parts students loved in *Exam Countdown & Study Planner* (4.6★
 | **Today's Top 3** | Ranked chapters on Home, one tap opens Focus with that chapter pre-selected. Mock-tested chapters drop out. |
 | **Revision due** | Done chapters get a *Revise* nudge, Revised chapters get a *Mock* nudge — up to four on Home. |
 | **Chapter-linked focus** | Deadline-based timer (15 / 25 / 50 min or custom) tagged to an exam, subject, chapter and goal (Learn / Practice / Revise / Mock). Keeps counting while the app is closed and logs itself when you return. |
-| **Home** | Dual metric (Readiness + focus minutes/streak), next-exam countdown, Top 3, revision due, 16-week activity heatmap, coming up. |
+| **Home** | Dual metric (Readiness + focus minutes/streak), next-exam countdown, **personal achievements** (orange streak & focus dashboard, XP/levels, local badge shelf), Top 3, revision due, 16-week activity heatmap, coming up. |
 | **Expenses (optional)** | Per-exam spend in exam fee, books, coaching, materials and other. Off by default, hides in one tap without deleting, never shown on Home. |
 | **Onboarding** | Three steps, every one skippable, progress saved as you go. |
 | **Data** | Everything stays in your browser's local storage. One-file JSON export and import; v1 backups migrate automatically. |
@@ -123,7 +123,8 @@ The **College** tab is disconnected from personal exam data. Without the env var
 - **Skill roadmaps.** Admins publish roadmaps (`Title | Resource URL | Description` per line); students cycle items through To start → Learning → Done, and admins see completion on each student card.
 - **Announcements** for notices that are not timetables.
 - **Student cards.** Each student fills SGPA by semester, CGPA, skills (1–5), projects and certifications. Only that student and approved admins of their department (and the Dean of the parent institute) can read them. Students can tap **+ Add exam** on a published paper to copy it into their personal local PullOut exams.
-- **Smart student cards & engagement.** Approved students get a completeness ring, XP/levels (Spark → Maker → Builder → Achiever → Trailblazer), 13 auto and recognition badges, and a daily meaningful-action streak. HOD/Dean see a searchable/sortable smart card grid and tap a card to open the profile sheet, where they can award or remove recognition badges (`HOD Pick`, `Dean's List`, `Top Project`, `Class Contributor`, `Interview Ready`). Auto badges and streak milestones create in-app notifications. XP, completeness, streak and badge state live in the `student_engagement` migration; badge awards are server-side RPCs and clients cannot insert points or badges directly.
+- **Smart student cards.** Approved students fill their card with SGPA, CGPA, skills, projects and certifications. HOD/Dean see a searchable/sortable smart card grid and tap a card to open the profile sheet with full card details. College stays focused on student cards, timetables, shared roadmaps/resources and important notices.
+- **Personal achievements & streak (outside College).** The personal Home dashboard shows an orange **Streak & Focus** panel with local focus streak, focus minutes today, focus hours, 1-hour daily goal progress and criteria; personal XP/levels (Spark → Maker → Builder → Achiever → Trailblazer) and 10 local badges based on focus minutes, focus streaks, chapter mastery, exam readiness and exam planning. All personal achievement data is computed from local PullOut state and stays on the device — it is never uploaded to College.
 
 #### One-time backend setup
 
@@ -215,7 +216,7 @@ Focus minutes and streak share Home's top card with readiness, so the score is a
 - **Personal PullOut data** — exams, syllabus, expenses, sessions, profile and the running timer — lives in `localStorage` under **`pullout.state.v2`** (schema `version: 2`).
 - Legacy `pullout.state.v1` data and v1 backup files are migrated automatically on load or import.
 - **Settings → Export** writes a single JSON backup; **Import** restores it on any browser or device.
-- **College workspace (optional).** Nothing leaves the device unless you connect a Supabase project and sign in from the **College** tab. When enabled, only workspace data is stored in your Supabase project: your sign-in email and name, workspace membership/approval status, timetables (and uploaded timetable PDFs in a private bucket), announcements, roadmaps and progress, student card details, engagement data (streaks, earned badges, admin recognition), and push subscription endpoints. Row-Level Security limits each student's data to themselves and their department admins (plus the parent institute's Dean); pending members see nothing. Personal exams, syllabus, expenses and focus sessions are never uploaded — copying a timetable paper with **+ Add exam** creates a local copy only.
+- **College workspace (optional).** Nothing leaves the device unless you connect a Supabase project and sign in from the **College** tab. When enabled, only workspace data is stored in your Supabase project: your sign-in email and name, workspace membership/approval status, timetables (and uploaded timetable PDFs in a private bucket), announcements, roadmaps and progress, student card details, and push subscription endpoints. Personal focus sessions, streaks, XP and badges remain local and are never uploaded. (The earlier `student_engagement` migration remains in the database but is no longer used by the College UI.) Row-Level Security limits each student's data to themselves and their department admins (plus the parent institute's Dean); pending members see nothing. Personal exams, syllabus, expenses and focus sessions are never uploaded — copying a timetable paper with **+ Add exam** creates a local copy only.
 - Without Supabase env vars, the app makes no network requests (the showcase page loads Poppins and Inter from Google Fonts).
 
 ## Tech stack
@@ -228,7 +229,7 @@ Focus minutes and streak share Home's top card with readiness, so the score is a
 
 - [`docs/PullOut_PRD.md`](./docs/PullOut_PRD.md) — product requirements: review → fix traceability (F1–F8), Phase 1 differentiation (D1–D7), acceptance checklist, roadmap and non-functional requirements.
 - [`web/README.md`](./web/README.md) — showcase site sections, live vs planned content rules and how to link it to an app URL.
-- Obsidian (local vault): `PullOut/Smart Student Cards & Engagement.md` — full engagement/smart-card implementation, schema, XP/level rules, badge catalog and verification notes.
+- Obsidian (local vault): `PullOut/Smart Student Cards & Engagement.md` — final architecture: local personal achievements/streak/badges on Home, College smart cards/timetables/resources/notices, and earlier engagement migration history.
 
 ## Status
 
